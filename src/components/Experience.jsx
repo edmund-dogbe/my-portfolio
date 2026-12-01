@@ -9,6 +9,7 @@ import graLogo from '../assets/images/companies/GRA.webp';
 import knustLogo from '../assets/images/companies/knust.webp';
 import hubbleMindLogo from '../assets/images/companies/hubblemind.webp';
 import leratoLogo from '../assets/images/companies/lerato.webp';
+import zidioLogo from '../assets/images/companies/zidio.avif';
 
 const EXPERIENCES = [
   {
@@ -96,7 +97,7 @@ const EXPERIENCES = [
     logoText: 'LC',
   },
   {
-    // Source: public/resume.pdf ("Python-based speech emotion recognition prototype"). No logo supplied yet.
+    // Source: public/resume.pdf ("Python-based speech emotion recognition prototype").
     id: 'zidio',
     title: 'Data Science & Analytics Intern',
     company: 'Zidio Development',
@@ -104,6 +105,8 @@ const EXPERIENCES = [
     duration: 'Aug 2024 – Oct 2024',
     description: 'I built a Python-based speech emotion recognition prototype.',
     skills: ['Python', 'Data Science', 'Speech Emotion Recognition'],
+    logo: zidioLogo,
+    logoClassName: 'object-cover',
     logoText: 'ZD',
   },
   {

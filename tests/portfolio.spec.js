@@ -105,12 +105,12 @@ test('responsive layouts, saved themes, navigation, filters, and image dialogs',
   await expect(page.locator('#contact a[href="https://github.com/edmund-dogbe"]')).toHaveCount(1);
   await expect(page.locator('#services li')).toHaveCount(5);
   await expect(page.locator('#experience')).toContainText('Data Entry, Returns Processing & IT Support Intern');
-  await expect(page.locator('#experience img[alt$=" logo"]')).toHaveCount(8);
+  await expect(page.locator('#experience img[alt$=" logo"]')).toHaveCount(9);
   const graLogo = page.getByAltText('Ghana Revenue Authority (GRA) logo');
   await graLogo.scrollIntoViewIfNeeded();
   await expect(graLogo).toBeVisible();
   await expect.poll(() => graLogo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
-  for (const alt of ['KNUST logo', 'HubbleMind logo', 'Lerato Consult logo']) {
+  for (const alt of ['KNUST logo', 'HubbleMind logo', 'Lerato Consult logo', 'Zidio Development logo']) {
     const logo = page.getByAltText(alt);
     await logo.scrollIntoViewIfNeeded();
     await expect.poll(() => logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
