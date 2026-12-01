@@ -7,6 +7,12 @@ import { applyCapStyle, baseCapStyle, countryFocus, findPolygonFeature, forEachP
 
 const GREEN = new THREE.Color('#7ee7b4');
 const WHITE = new THREE.Color('#ffffff');
+// Countries mode paints Africa green, so the selection and the Accra marker cannot be green there.
+// A near-solid white fill contrasts with every continent colour in countries.js.
+const SELECTED = WHITE;
+const MARKER = new THREE.Color('#b5ffdc');
+const MARKER_ON_COUNTRIES = new THREE.Color('#0a1014');
+const AMBIENT_FPS = 30;
 
 /** Owns every WebGL resource and listener. React only receives UI state changes. */
 export function createGlobeScene(container, { onStatus, onCountries, onSelection, onMotion }) {
@@ -142,7 +148,7 @@ export function createGlobeScene(container, { onStatus, onCountries, onSelection
     countryFlight = null;
     styleCountry(selected);
     selected = feature || null;
-    styleCountry(selected, GREEN, 0.95);
+    styleCountry(selected, SELECTED, 0.95);
     onSelection(selected ? summarizeCountry(selected) : null);
     if (focus && feature) {
       const { lat, lng } = countryFocus(feature);
@@ -181,10 +187,17 @@ export function createGlobeScene(container, { onStatus, onCountries, onSelection
     }
     return countriesPromise;
   }
+  /** Dark marker on the bright country caps, mint everywhere else. Points use their own material. */
+  function setMarkerColor(onCountries) {
+    const color = onCountries ? MARKER_ON_COUNTRIES : MARKER;
+    globe.traverse((obj) => { if (obj.__globeObjType === 'point' && obj.material?.color) obj.material.color.copy(color); });
+    pulse.material.color.copy(onCountries ? MARKER_ON_COUNTRIES : GREEN);
+  }
   async function applyLook(next) {
     mode = next;
     hovered = null;
     selectCountry(null);
+    setMarkerColor(next === 'countries');
     uniforms.nightView.value = next === 'night' ? 1 : 0;
     uniforms.countryView.value = next === 'countries' ? 1 : 0;
     clouds.visible = false;
@@ -252,8 +265,11 @@ export function createGlobeScene(container, { onStatus, onCountries, onSelection
     frame = 0;
     if (!canRender()) return;
     const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
-    // Mobile and software rasterizers render at most 30 fps, including camera flights.
-    if (lowPower && lastTime && time - lastTime < 1000 / 30 - 1) { invalidate(); return; }
+    // Mobile and software rasterizers render at most 30 fps, including camera flights. Elsewhere, the slow
+    // autonomous spin (about 0.1px per frame at 60 Hz) is capped too; drags, damping, flights, and
+    // hover picking keep the display's full rate.
+    const ambientOnly = !interacting && !countryFlight && !pendingPointer && time >= settleUntil;
+    if ((lowPower || ambientOnly) && lastTime && time - lastTime < 1000 / AMBIENT_FPS - 1) { invalidate(); return; }
     lastTime = time;
     controls.update(dt);
     if (countryFlight) {
@@ -287,7 +303,7 @@ export function createGlobeScene(container, { onStatus, onCountries, onSelection
     }
     // Reapply after async polygon construction; no geometry rebuilt on hover.
     if (mode === 'countries' && time < settleUntil) {
-      countries.forEach((f) => styleCountry(f, f === selected ? GREEN : undefined, f === selected ? 0.95 : undefined));
+      countries.forEach((f) => styleCountry(f, f === selected ? SELECTED : undefined, f === selected ? 0.95 : undefined));
     }
     globe.setPointOfView(camera);
     renderer.render(scene, camera);

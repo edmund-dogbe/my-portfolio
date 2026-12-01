@@ -195,6 +195,8 @@ test('WebGL and texture failures leave the portfolio usable', async ({ page }) =
   await page.goto('/');
   await expect(page.getByText('Interactive Earth is unavailable. You can still explore all my work below.')).toBeVisible();
   await expect(page.getByRole('link', { name: "See what I've built", exact: true })).toBeVisible();
+  // Without WebGL a retry cannot help, so none is offered.
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
   await expect(page.locator('#contact')).toContainText('dogbeblessingkwame@gmail.com');
 });
 
@@ -207,11 +209,50 @@ test('failed textures, country data retry, and context loss have honest fallback
   await readyGlobe(page);
   await page.getByRole('button', { name: 'Countries', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Retry countries' })).toBeVisible();
+  await expect(page.locator('.globe-status')).not.toContainText('Select a country');
   await page.unroute('**/countries.geojson');
   await page.getByRole('button', { name: 'Retry countries' }).click();
   await expect(page.getByLabel('Explore a country')).toBeEnabled();
   await page.locator('canvas').evaluate((canvas) => canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
   await expect(page.getByText('Interactive Earth is unavailable. You can still explore all my work below.')).toBeVisible();
+  // A lost context can recover: Try again remounts the scene through its normal cleanup path.
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('button', { name: 'Pause rotation', exact: true })).toBeEnabled();
+  await expect(page.locator('canvas')).toHaveCount(1);
+});
+
+test('a selected country, including Ghana, stands out from its neighbours', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // Country flights finish instantly.
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Countries', exact: true }).click();
+  await page.getByLabel('Explore a country').selectOption({ label: 'Ghana' });
+  await expect(page.locator('.globe-status strong')).toHaveText('Ghana');
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(600);
+  const png = await page.locator('canvas').screenshot();
+  // Average 5 x 5 blocks at the centre (Ghana) and about 5 degrees west (Côte d'Ivoire).
+  const [ghana, ivoire] = await page.evaluate(async (base64) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${base64}`)).blob());
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    context.drawImage(bitmap, 0, 0);
+    const mean = (x, y) => {
+      const { data } = context.getImageData(x - 2, y - 2, 5, 5);
+      const sum = [0, 0, 0];
+      for (let i = 0; i < data.length; i += 4) { sum[0] += data[i]; sum[1] += data[i + 1]; sum[2] += data[i + 2]; }
+      return sum.map((v) => v / 25);
+    };
+    const cx = Math.round(bitmap.width / 2); const cy = Math.round(bitmap.height / 2);
+    return [mean(cx, cy), mean(cx - Math.round(bitmap.width * 0.046), cy)];
+  }, png.toString('base64'));
+  const distance = Math.hypot(ghana[0] - ivoire[0], ghana[1] - ivoire[1], ghana[2] - ivoire[2]);
+  expect(distance, `Ghana ${ghana.map(Math.round)} vs Côte d'Ivoire ${ivoire.map(Math.round)}`).toBeGreaterThan(180); // white selection measured 246, the old mint 110
+});
+
+test('project deep links land just below the header', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/#yencare');
+  await expect.poll(() => page.locator('#yencare').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThanOrEqual(100);
+  expect(await page.locator('#yencare').evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(64);
 });
 
 test('WebGL stops drawing offscreen and disposes on route changes', async ({ page }) => {

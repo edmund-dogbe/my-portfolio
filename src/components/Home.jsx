@@ -13,7 +13,7 @@ const Home = memo(function Home() {
             <h1 className="hero-title text-rise">I build software people{'\u00a0'}can rely on<span className="text-accent">.</span></h1>
             <p className="text-rise mt-6 max-w-[57ch] text-base sm:text-lg leading-relaxed text-ink-soft">{PERSONAL_INFO.intro}</p>
             <p className="mt-5 text-sm text-ink-muted">
-              Backend &amp; cloud <span className="mx-2 text-accent" aria-hidden="true">/</span> Web applications <span className="mx-2 text-accent" aria-hidden="true">/</span> Data &amp; GIS
+              <span className="whitespace-nowrap">Backend &amp; cloud</span> <span className="mx-2 text-accent" aria-hidden="true">/</span> <span className="whitespace-nowrap">Web applications</span> <span className="mx-2 text-accent" aria-hidden="true">/</span> <span className="whitespace-nowrap">Data &amp; GIS</span>
             </p>
             <div className="text-rise mt-8 flex flex-wrap gap-3">
               <a
