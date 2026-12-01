@@ -1,7 +1,9 @@
 import fileServiceImage from '../assets/images/portfolio/file-server.webp';
 import yencareImage from '../assets/images/portfolio/yencare-platform.webp';
 import eventConnectImage from '../assets/images/portfolio/event-connect.webp';
-import cocoaBeltImage from '../assets/images/portfolio/ghana-cocoa-belt.png';
+// Cards and inline figures use the 1600px WebP; the enlarge dialog opens the full-resolution PNG.
+import cocoaBeltImage from '../assets/images/portfolio/ghana-cocoa-belt-1600.webp';
+import cocoaBeltFull from '../assets/images/portfolio/ghana-cocoa-belt.png';
 
 /**
  * Focus areas drive the filter on /projects. A project can sit in several.
@@ -24,7 +26,8 @@ export const FOCUS_AREAS = [
  * capability  featured only: the capability this project proves, shown on the homepage card
  * highlight   featured only: one verified engineering fact for the homepage card
  * evidence    optional list of verified facts shown in the case study
- * image       optional; cards fall back to a typographic panel when missing or broken
+ * image       optional; cards fall back to a typographic panel when missing or broken.
+ *             `full` (optional) is a larger file for the enlarge dialog; `src` stays display-sized
  * links       `source` and/or `live`; omit `live` unless the demo is reachable
  */
 export const PROJECTS = [
@@ -42,8 +45,9 @@ export const PROJECTS = [
     highlight: '20 valid farm polygons across nine districts, with no overlapping pairs or missing area and district attributes.',
     image: {
       src: cocoaBeltImage,
-      width: 2572,
-      height: 1818,
+      full: cocoaBeltFull,
+      width: 1600,
+      height: 1131,
       kind: 'diagram',
       caption: 'Western North, Ghana: synthetic farm locations and Hansen tree-cover loss, 2021–2024. Sources: OCHA / HDX; © OpenStreetMap contributors; Hansen/UMD/Google/USGS/NASA.',
       alt: 'Map of Western North showing nine districts, towns, major roads, 20 synthetic farm location markers and annual tree-cover loss from 2021 to 2024.',
@@ -58,7 +62,7 @@ export const PROJECTS = [
     ],
     stack: ['QGIS', 'PyQGIS', 'GeoPackage', 'GDAL', 'Spatial joins', 'CRS transformation'],
     links: {
-      source: 'https://github.com/GeekKwame/ghana-cocoa-belt-qgis',
+      source: 'https://github.com/edmund-dogbe/ghana-cocoa-belt-qgis',
       map: '/ghana-cocoa-belt.pdf',
     },
   },
@@ -93,7 +97,7 @@ export const PROJECTS = [
       'Docs cover architecture, cost estimates, deployment, disaster recovery, and a runbook.',
     ],
     stack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'ECS Fargate', 'S3', 'Terraform', 'Docker', 'GitHub Actions'],
-    links: { source: 'https://github.com/GeekKwame/file-service-server' },
+    links: { source: 'https://github.com/edmund-dogbe/file-service-server' },
   },
   {
     slug: 'yencare',
@@ -128,7 +132,7 @@ export const PROJECTS = [
     stack: ['React', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'Playwright', 'GitHub Actions'],
     links: {
       live: 'https://yencare-platform.vercel.app/',
-      source: 'https://github.com/GeekKwame/yencare-platform',
+      source: 'https://github.com/edmund-dogbe/yencare-platform',
     },
   },
   {
@@ -161,7 +165,7 @@ export const PROJECTS = [
       '19 tests run with moto before every deploy; the workflow then runs sam build and sam deploy.',
     ],
     stack: ['AWS SAM', 'CloudFront', 'Lambda', 'DynamoDB', 'WAF', 'SES', 'SNS', 'Python'],
-    links: { source: 'https://github.com/GeekKwame/event-registration-system-sam' },
+    links: { source: 'https://github.com/edmund-dogbe/event-registration-system-sam' },
   },
   {
     slug: 'keyless',
@@ -175,7 +179,7 @@ export const PROJECTS = [
     approach:
       'I check for hardcoded credentials, public S3 buckets, GitHub Actions that use static keys instead of OIDC, overly broad IAM policies, and missing budget alerts. CI runs 42 tests across Python 3.9, 3.11, and 3.12, followed by a smoke test of the scanner itself.',
     stack: ['Python', 'boto3', 'IAM', 'Terraform', 'GitHub Actions'],
-    links: { source: 'https://github.com/GeekKwame/keyless' },
+    links: { source: 'https://github.com/edmund-dogbe/keyless' },
   },
   {
     slug: 'kora',
@@ -189,10 +193,9 @@ export const PROJECTS = [
     approach:
       'Django creates short-lived signed stream URLs only when they are needed and never stores them. Per-client rate limits and timeouts protect the integration. CI runs 73 Django tests and 17 Node tests against PostgreSQL 16, then checks for missing migrations.',
     stack: ['Django', 'PostgreSQL', 'Audius API', 'JavaScript', 'Render', 'GitHub Actions'],
-    links: {
-      live: 'https://kora-music-player.onrender.com',
-      source: 'https://github.com/GeekKwame/kora-music-player',
-    },
+    // The Render demo (kora-music-player.onrender.com) was suspended on 30 Nov 2026.
+    // Re-add `live` only after it has stayed reachable for a week.
+    links: { source: 'https://github.com/edmund-dogbe/kora-music-player' },
   },
   {
     slug: 'asase-gis',
@@ -206,7 +209,7 @@ export const PROJECTS = [
     approach:
       'I calculate areas in hectares by reprojecting every polygon to UTM zone 30N instead of measuring in degrees. A GeoJSON endpoint supports bulk parcel imports, Docker Compose starts PostGIS and the app together, and CI runs Ruff and pytest against a PostGIS service.',
     stack: ['Django', 'GeoDjango', 'PostGIS', 'Django REST Framework', 'Leaflet', 'Docker Compose'],
-    links: { source: 'https://github.com/GeekKwame/asase-gis' },
+    links: { source: 'https://github.com/edmund-dogbe/asase-gis' },
   },
   {
     slug: 'renal-route',
@@ -220,7 +223,7 @@ export const PROJECTS = [
     approach:
       'I built the API with FastAPI, SQLAlchemy 2, and Pydantic 2, then containerised it with Docker. Gemini, OpenAI, and Claude sit behind one interchangeable interface. CI runs Ruff and 18 pytest tests, and all demo data is invented.',
     stack: ['FastAPI', 'SQLAlchemy', 'Pydantic', 'Docker', 'pytest'],
-    links: { source: 'https://github.com/GeekKwame/renal-route' },
+    links: { source: 'https://github.com/edmund-dogbe/renal-route' },
   },
   {
     slug: 'smart-task',
@@ -234,7 +237,7 @@ export const PROJECTS = [
     approach:
       'API Gateway invokes an ingestion Lambda. SNS and SQS failures are logged without failing the original request, while a CloudWatch alarm watches for Lambda errors. AWS SAM defines the system, and CI runs pytest with moto before validating the template.',
     stack: ['AWS SAM', 'Lambda', 'DynamoDB', 'SNS', 'SQS', 'EventBridge', 'pytest'],
-    links: { source: 'https://github.com/GeekKwame/SmartTaskNotificationSystem' },
+    links: { source: 'https://github.com/edmund-dogbe/SmartTaskNotificationSystem' },
   },
   {
     slug: 'terraformed',
@@ -248,7 +251,7 @@ export const PROJECTS = [
     approach:
       'Each workflow run assumes an IAM role through GitHub’s OIDC provider and receives temporary STS credentials. Terraform manages the bucket, CloudFront with Origin Access Control, the ACM certificate, and the Route 53 records.',
     stack: ['Terraform', 'S3', 'CloudFront', 'IAM OIDC', 'ACM', 'GitHub Actions'],
-    links: { source: 'https://github.com/GeekKwame/terraformed-project' },
+    links: { source: 'https://github.com/edmund-dogbe/terraformed-project' },
   },
   {
     slug: 'compose-notes-api',
@@ -260,7 +263,7 @@ export const PROJECTS = [
     status: 'Small build',
     summary: 'A small Flask notes API packaged with PostgreSQL and nginx on Docker Compose, including TLS, a non-root container, and health-checked startup.',
     stack: ['Docker Compose', 'Flask', 'PostgreSQL', 'nginx', 'gunicorn'],
-    links: { source: 'https://github.com/GeekKwame/compose-notes-api' },
+    links: { source: 'https://github.com/edmund-dogbe/compose-notes-api' },
   },
   {
     slug: 'serverless-api',
@@ -272,7 +275,7 @@ export const PROJECTS = [
     status: 'Lab',
     summary: 'A focused Terraform lab for API Gateway, Lambda, and S3, with remote state in S3 and DynamoDB locking.',
     stack: ['Terraform', 'API Gateway', 'Lambda', 'S3', 'DynamoDB'],
-    links: { source: 'https://github.com/GeekKwame/terraform-aws-serverless-api' },
+    links: { source: 'https://github.com/edmund-dogbe/terraform-aws-serverless-api' },
   },
   {
     slug: 'study-planner',
@@ -284,7 +287,7 @@ export const PROJECTS = [
     status: 'Team capstone',
     summary: 'A five-person capstone that took a static study planner from an EC2 instance to an ALB and CloudFront, documented across five project phases.',
     stack: ['EC2', 'ALB', 'Auto Scaling', 'CloudFront', 'S3', 'CloudWatch'],
-    links: { source: 'https://github.com/GeekKwame/student-student-planner' },
+    links: { source: 'https://github.com/edmund-dogbe/student-student-planner' },
   },
 ];
 

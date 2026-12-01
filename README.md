@@ -1,4 +1,4 @@
-# Blessing Edmund — Portfolio
+# Edmund Blessing — Portfolio
 
 Production software engineering portfolio built with React, Vite, and Tailwind CSS: a homepage with an interactive Three.js globe, selected projects, evidence-backed services, skills, professional experience, and contact paths, plus a `/projects` page with every project. Dark mode is the default; the visitor’s saved light or dark preference takes priority. Both pages are prerendered to HTML at build time.
 
@@ -76,13 +76,13 @@ See [docs/REFINEMENT.md](docs/REFINEMENT.md) for the initial audit, Earth render
 
 ## Credits
 
-- Ghana Cocoa Belt map preview and PDF: [Ghana Cocoa Belt QGIS project](https://github.com/GeekKwame/ghana-cocoa-belt-qgis), by Blessing Edmund Kwame Dogbe. Farm plots are synthetic. Administrative boundaries: OCHA / HDX (CC BY-IGO); roads and places: © OpenStreetMap contributors (ODbL 1.0); tree-cover loss: Hansen/UMD/Google/USGS/NASA (CC BY 4.0). See the project's [third-party notices](https://github.com/GeekKwame/ghana-cocoa-belt-qgis/blob/main/THIRD_PARTY_NOTICES.md) for licence links and attribution.
+- Ghana Cocoa Belt map preview and PDF: [Ghana Cocoa Belt QGIS project](https://github.com/edmund-dogbe/ghana-cocoa-belt-qgis), by Blessing Edmund Kwame Dogbe. Farm plots are synthetic. Administrative boundaries: OCHA / HDX (CC BY-IGO); roads and places: © OpenStreetMap contributors (ODbL 1.0); tree-cover loss: Hansen/UMD/Google/USGS/NASA (CC BY 4.0). See the project's [third-party notices](https://github.com/edmund-dogbe/ghana-cocoa-belt-qgis/blob/main/THIRD_PARTY_NOTICES.md) for licence links and attribution.
 
 - The static Earth fallback is a capture of this portfolio’s WebGL scene, encoded as a 33 KB WebP. It uses the same credited Earth texture as the interactive view.
 - Globe rendering by [three-globe](https://github.com/vasturiano/three-globe) (MIT).
-- Earth textures (`earth-blue-marble.webp`, `earth-dark.jpg`, `earth-night.webp`) and `clouds.webp` in `public/` are from the [three-globe examples](https://github.com/vasturiano/three-globe/tree/master/example). The day, night, and cloud textures are resized to 2048×1024 and converted to WebP.
+- Earth textures (`earth-blue-marble.webp`, `earth-night.webp`) and `clouds.webp` in `public/` are from the [three-globe examples](https://github.com/vasturiano/three-globe/tree/master/example). The day, night, and cloud textures are resized to 2048×1024 and converted to WebP.
 - `public/countries.geojson` is [Natural Earth](https://www.naturalearthdata.com/) 1:110m Admin 0 country boundaries (public domain), via the three-globe examples.
 
 ## License
 
-Personal use. Built by Blessing Edmund.
+Personal use. Built by Edmund Blessing.

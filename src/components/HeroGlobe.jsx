@@ -7,7 +7,8 @@ const LOOKS = [
   { id: 'clouds', label: 'Clouds' }, { id: 'countries', label: 'Countries' },
 ];
 
-const HeroGlobe = memo(function HeroGlobe() {
+/** `onRetry` remounts the scene (see GlobeExperience), so cleanup always runs through destroy(). */
+const HeroGlobe = memo(function HeroGlobe({ onRetry }) {
   const containerRef = useRef(null);
   const apiRef = useRef(null);
   const [status, setStatus] = useState('loading');
@@ -27,13 +28,15 @@ const HeroGlobe = memo(function HeroGlobe() {
         onMotion: (paused, reduced) => { if (active) setMotion({ paused, reduced }); },
       });
     } catch {
-      // Defer state update out of synchronous effect setup, including StrictMode's trial mount.
-      queueMicrotask(() => { if (active) setStatus('unavailable'); });
+      // No WebGL at all: retrying cannot help. Defer the state update out of synchronous effect setup,
+      // including StrictMode's trial mount.
+      queueMicrotask(() => { if (active) setStatus('unsupported'); });
     }
     return () => { active = false; apiRef.current?.destroy(); apiRef.current = null; };
   }, []);
 
-  const unavailable = status === 'unavailable';
+  // 'unavailable' (context lost, load timeout, missing day texture) can be retried; 'unsupported' cannot.
+  const unavailable = status === 'unavailable' || status === 'unsupported';
   const ready = status === 'ready' || status === 'layer-error';
   function changeLook(id) {
     setLook(id);
@@ -46,15 +49,20 @@ const HeroGlobe = memo(function HeroGlobe() {
         <span>Explore the globe</span><span>My home / Accra</span>
       </div>
       <div className="hero-globe-stage relative mx-auto aspect-square w-full">
-        {!ready && <GlobeFallback message={unavailable ? 'A quieter view of our world.' : 'Preparing the Earth…'} />}
+        {!ready && <GlobeFallback message={unavailable ? null : 'Preparing the Earth…'} />}
         <div ref={containerRef} className={`globe-canvas ${ready ? 'is-ready' : ''}`} aria-hidden={!ready} inert={!ready ? '' : undefined} />
       </div>
       <div className="globe-location">
         <span className="globe-location-dot" aria-hidden="true" />
-        <span>Calling Accra, Ghana home</span><span className="text-ink-muted">5.60° N / 0.19° W</span>
+        <span>Based in Accra, Ghana</span><span className="text-ink-muted">5.60° N / 0.19° W</span>
       </div>
       {unavailable ? (
-        <p className="mt-4 text-center text-sm text-ink-muted" role="status">Interactive Earth is unavailable. You can still explore all my work below.</p>
+        <div className="mt-4 text-center text-sm text-ink-muted">
+          <p role="status">Interactive Earth is unavailable. You can still explore all my work below.</p>
+          {status === 'unavailable' && onRetry && (
+            <button type="button" className="link mt-1 min-h-[44px]" onClick={onRetry}>Try again</button>
+          )}
+        </div>
       ) : (
         <>
           <div className="globe-looks" role="group" aria-label="Globe appearance">
@@ -91,7 +99,7 @@ const HeroGlobe = memo(function HeroGlobe() {
                 {selection.population && ` · Population estimate ${selection.population}`}
                 <button type="button" className="ml-2 min-h-[44px] underline" onClick={() => apiRef.current?.clearSelection()}>Clear</button>
               </p>
-            ) : look === 'countries' ? <p>Select a country on the globe or from the list.</p> : null}
+            ) : look === 'countries' && countries.status !== 'error' ? <p>Select a country on the globe or from the list.</p> : null}
           </div>
         </>
       )}

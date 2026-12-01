@@ -59,7 +59,7 @@ function Figure({ image, number, compact = false, eager = false }) {
       >
         <div className="relative bg-white">
           <img
-            src={image.src}
+            src={image.full ?? image.src}
             alt={image.alt}
             width={image.width}
             height={image.height}
