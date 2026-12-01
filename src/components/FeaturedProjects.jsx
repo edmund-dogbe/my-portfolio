@@ -62,7 +62,7 @@ const FeaturedProjects = memo(function FeaturedProjects() {
       label="Work"
       wide
       title="Work I’m proud to share"
-      lede="These projects show how I think, not just what I ship. Explore the problem behind each one, the choices I made, and what the finished work can do."
+      lede="Each project explains the problem, what I built, and why I built it that way."
     >
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {FEATURED_PROJECTS.map((project, i) => (
