@@ -16,10 +16,14 @@ test('Earth rotation, pause, drag, keyboard, reset, and appearance layers', asyn
   await page.waitForTimeout(600);
   expect((await canvas.screenshot()).equals(before)).toBe(false);
   await page.getByRole('button', { name: 'Pause rotation', exact: true }).click();
-  await page.waitForTimeout(300);
-  const paused = await canvas.screenshot();
-  await page.waitForTimeout(600);
-  expect((await canvas.screenshot()).equals(paused)).toBe(true);
+  // A single 600ms sample failed about half the time on software GL, also before November 2026.
+  // Poll for two identical frames instead: a globe that kept moving after pause would still fail.
+  let paused;
+  await expect.poll(async () => {
+    paused = await canvas.screenshot();
+    await page.waitForTimeout(600);
+    return (await canvas.screenshot()).equals(paused);
+  }).toBe(true);
   await canvas.focus();
   await page.keyboard.press('ArrowRight');
   expect((await canvas.screenshot()).equals(paused)).toBe(false);
@@ -136,8 +140,11 @@ test('responsive layouts, saved themes, navigation, filters, and image dialogs',
   await page.getByRole('button', { name: /Geospatial/ }).click();
   await expect(page).toHaveURL(/focus=geospatial/);
   await expect(page.locator('article')).toHaveCount(2);
+  // Inline figures use the display-sized WebP; the dialog opens the full-resolution map.
+  await expect(page.locator('#ghana-cocoa-belt figure > button img')).toHaveAttribute('src', /ghana-cocoa-belt-1600-[^/]+\.webp$/);
   await page.getByRole('button', { name: /Enlarge figure/ }).first().click();
   await expect(page.locator('dialog[open]')).toBeVisible();
+  await expect(page.locator('dialog[open] img')).toHaveAttribute('src', /ghana-cocoa-belt-[^/]+\.png$/);
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -281,7 +288,24 @@ test('production HTML works without JavaScript and has route-specific metadata',
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://devedmund.vercel.app/projects');
   await expectStaticImagesLoad(page);
   expect(devPaths).toEqual([]);
+  // Hosts serve this file for unknown URLs with a 404 status.
+  await page.goto('http://127.0.0.1:4173/404.html');
+  await expect(page.locator('h1')).toHaveText("There's nothing at this address.");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await context.close();
+});
+
+test('the 404 page stays out of search results until the visitor leaves it', async ({ page }) => {
+  await page.goto('/404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("There's nothing at this address.");
+  await expect(page).toHaveTitle('Page not found | Edmund Blessing');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Browse projects' }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://devedmund.vercel.app/projects');
 });
 
 test('Three.js never blocks the app, loads only near the Earth, and never on /projects', async ({ browser }) => {

@@ -6,9 +6,9 @@ import oneHealthLogo from '../assets/images/companies/onehealthtech.png';
 import amalitechLogo from '../assets/images/companies/Amalitech.png';
 import afarinickLogo from '../assets/images/companies/afarinick_company_limited_logo.jpg';
 import graLogo from '../assets/images/companies/GRA.webp';
-import knustLogo from '../assets/images/companies/knust.jpg';
-import hubbleMindLogo from '../assets/images/companies/hubblemind.jpg';
-import leratoLogo from '../assets/images/companies/lerato.jpg';
+import knustLogo from '../assets/images/companies/knust.webp';
+import hubbleMindLogo from '../assets/images/companies/hubblemind.webp';
+import leratoLogo from '../assets/images/companies/lerato.webp';
 
 const EXPERIENCES = [
   {
