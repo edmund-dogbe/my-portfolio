@@ -316,7 +316,8 @@
   .globe-looks button[aria-pressed='true'] { color: rgb(var(--paper)); background: rgb(var(--ink)); box-shadow: 0 1px 0 rgb(var(--rule-strong) / .4); }
   .globe-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
   .globe-controls button { min-height: 44px; min-width: 44px; padding: .5rem .7rem; border: 1px solid rgb(var(--rule)); border-radius: .65rem; background: rgb(var(--paper-raised) / .55); font-size: .6875rem; font-weight: 600; color: rgb(var(--ink-muted)); }
-  .globe-controls button:hover, .globe-looks button:hover { color: rgb(var(--ink)); background: rgb(var(--paper-sunk)); }
+  /* Hover must not hide which look is selected. */
+  .globe-controls button:hover, .globe-looks button:not([aria-pressed='true']):hover { color: rgb(var(--ink)); background: rgb(var(--paper-sunk)); }
   .globe-controls button:disabled, .globe-looks button:disabled { cursor: default; opacity: .65; }
   .globe-status { min-height: 1.25rem; margin-top: .5rem; font-size: .75rem; text-align: center; color: rgb(var(--ink-muted)); }
   .globe-select { width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid rgb(var(--rule-strong)); border-radius: .5rem; background: rgb(var(--paper)); color: rgb(var(--ink)); font-size: .8125rem; }
