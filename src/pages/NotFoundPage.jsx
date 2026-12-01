@@ -8,6 +8,7 @@ export default function NotFoundPage() {
     title: `Page not found | ${PERSONAL_INFO.name}`,
     description: 'This page does not exist.',
     path: currentPath(),
+    indexable: false,
   });
 
   return (

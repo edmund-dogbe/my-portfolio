@@ -80,7 +80,7 @@ See [docs/REFINEMENT.md](docs/REFINEMENT.md) for the initial audit, Earth render
 
 - The static Earth fallback is a capture of this portfolio’s WebGL scene, encoded as a 33 KB WebP. It uses the same credited Earth texture as the interactive view.
 - Globe rendering by [three-globe](https://github.com/vasturiano/three-globe) (MIT).
-- Earth textures (`earth-blue-marble.webp`, `earth-dark.jpg`, `earth-night.webp`) and `clouds.webp` in `public/` are from the [three-globe examples](https://github.com/vasturiano/three-globe/tree/master/example). The day, night, and cloud textures are resized to 2048×1024 and converted to WebP.
+- Earth textures (`earth-blue-marble.webp`, `earth-night.webp`) and `clouds.webp` in `public/` are from the [three-globe examples](https://github.com/vasturiano/three-globe/tree/master/example). The day, night, and cloud textures are resized to 2048×1024 and converted to WebP.
 - `public/countries.geojson` is [Natural Earth](https://www.naturalearthdata.com/) 1:110m Admin 0 country boundaries (public domain), via the three-globe examples.
 
 ## License
