@@ -38,7 +38,7 @@ function CaseStudy({ project, number }) {
   ].filter(([, text]) => text);
 
   return (
-    <article id={project.slug} aria-labelledby={titleId} className="project-target scroll-mt-24 border-t border-ink pt-6 sm:pt-8">
+    <article id={project.slug} aria-labelledby={titleId} className="project-target border-t border-ink pt-6 sm:pt-8">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div className="min-w-0 max-w-2xl">
           <p className="label">
@@ -95,7 +95,7 @@ function ProjectCard({ project }) {
   const titleId = `${project.slug}-title`;
 
   return (
-    <article id={project.slug} aria-labelledby={titleId} className="project-target scroll-mt-24 flex flex-col rounded-2xl border border-rule p-6 sm:p-7">
+    <article id={project.slug} aria-labelledby={titleId} className="project-target flex flex-col rounded-2xl border border-rule p-6 sm:p-7">
       <p className="label">{meta(project)}</p>
       <h3 id={titleId} className="mt-2 text-[1.5rem] tracking-[-0.02em] text-ink">{project.title}</h3>
       <p className="mt-3 leading-relaxed text-ink-soft">{project.summary}</p>
@@ -110,7 +110,7 @@ function SupportingRow({ project }) {
   const titleId = `${project.slug}-title`;
 
   return (
-    <li id={project.slug} className="project-target scroll-mt-24 grid gap-x-8 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline">
+    <li id={project.slug} className="project-target grid gap-x-8 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline">
       <div className="min-w-0">
         <h3 id={titleId} className="text-xl text-ink">
           {project.title}

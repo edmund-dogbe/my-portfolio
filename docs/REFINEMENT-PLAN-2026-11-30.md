@@ -4,7 +4,13 @@ Branch audited: `codex/portfolio-professional-positioning` at `065eab2`. This is
 
 Each finding has an ID (W = website, G = globe). Each plan says which findings it closes, so sections can be approved independently.
 
-**Implementation status (30 November, uncommitted):** P2, P3, P4, P1, P6 and P7 are done, with tests. P5 is waiting for the edited PDF; the stale `resume/` generator is already deleted. Everything from P8 on is not started.
+**Implementation status (1 December):**
+
+- **Done and tested:** P1–P4, P6–P12, P14, and P15 except G6. They are in commits `6c9aa3d`, `478cf0d`, and the globe commit that follows them.
+- **P11 is not observable here.** Software WebGL always takes the low-power 30 fps path, so the new cap on capable GPUs is reviewed in code only.
+- **Waiting:** P5 needs Edmund's edited PDF. G6 (the Accra label) needs a GPU look.
+- **Not started:** P13 needs a screen-reader pass, and its touch-hint copy is still only a proposal.
+- **Retry scope:** the chunk-load error boundary (`GlobeBoundary`) still has no retry; only scene failures do.
 
 **Decisions recorded on 30 November** (Open questions 1–4 are answered; see §7):
 

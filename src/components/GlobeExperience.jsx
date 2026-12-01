@@ -8,7 +8,7 @@ class GlobeBoundary extends Component {
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
     return this.state.failed
-      ? <div className="relative aspect-square"><GlobeFallback message="Interactive Earth is unavailable. Explore my work below." /></div>
+      ? <div className="relative aspect-square"><GlobeFallback message="Interactive Earth is unavailable. You can still explore all my work below." /></div>
       : this.props.children;
   }
 }
@@ -17,6 +17,7 @@ class GlobeBoundary extends Component {
 export default function GlobeExperience() {
   const ref = useRef(null);
   const [enabled, setEnabled] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setEnabled(true); observer.disconnect(); }
@@ -25,5 +26,5 @@ export default function GlobeExperience() {
     return () => observer.disconnect();
   }, []);
   const placeholder = <div className="globe-placeholder"><div className="relative aspect-square"><GlobeFallback /></div></div>;
-  return <div ref={ref} className="globe-shell"><GlobeBoundary>{enabled ? <Suspense fallback={placeholder}><HeroGlobe /></Suspense> : placeholder}</GlobeBoundary></div>;
+  return <div ref={ref} className="globe-shell"><GlobeBoundary>{enabled ? <Suspense fallback={placeholder}><HeroGlobe key={attempt} onRetry={() => setAttempt((n) => n + 1)} /></Suspense> : placeholder}</GlobeBoundary></div>;
 }
