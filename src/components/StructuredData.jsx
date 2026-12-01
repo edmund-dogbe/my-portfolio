@@ -5,7 +5,8 @@ function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": PERSONAL_INFO.name,
-    "alternateName": PERSONAL_INFO.fullName,
+    // The legal name, and the order the site used before November 2026, so earlier searches still match.
+    "alternateName": [PERSONAL_INFO.fullName, "Blessing Edmund"],
     "jobTitle": PERSONAL_INFO.title,
     "description": PERSONAL_INFO.bio,
     "disambiguatingDescription": HEADLINE,
