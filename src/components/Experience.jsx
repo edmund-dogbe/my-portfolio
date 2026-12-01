@@ -96,6 +96,17 @@ const EXPERIENCES = [
     logoText: 'LC',
   },
   {
+    // Source: public/resume.pdf ("Python-based speech emotion recognition prototype"). No logo supplied yet.
+    id: 'zidio',
+    title: 'Data Science & Analytics Intern',
+    company: 'Zidio Development',
+    type: 'Internship',
+    duration: 'Aug 2024 – Oct 2024',
+    description: 'I built a Python-based speech emotion recognition prototype.',
+    skills: ['Python', 'Data Science', 'Speech Emotion Recognition'],
+    logoText: 'ZD',
+  },
+  {
     id: 'gra',
     title: 'Data Entry, Returns Processing & IT Support Intern',
     company: 'Ghana Revenue Authority (GRA)',

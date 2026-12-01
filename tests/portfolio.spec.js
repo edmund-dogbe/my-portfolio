@@ -317,6 +317,7 @@ test('production HTML works without JavaScript and has route-specific metadata',
   await expect(page.locator('#work-title')).toBeVisible();
   await expect(page.locator('#services li')).toHaveCount(5);
   await expect(page.locator('#experience')).toContainText('Ghana Revenue Authority (GRA)');
+  await expect(page.locator('#experience')).toContainText('Zidio Development');
   await expect(page.locator('#contact')).toContainText('dogbeblessingkwame@gmail.com');
   // The old name order survives only inside the full legal name and the JSON-LD alternateName.
   const html = await page.content();
