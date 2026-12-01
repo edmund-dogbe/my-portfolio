@@ -9,8 +9,8 @@ const Home = memo(function Home() {
       <div className="shell relative pt-28 pb-10 sm:pt-32 lg:pt-36">
         <div className="hero-grid">
           <div className="hero-copy min-w-0">
-            <p className="label text-rise flex items-center gap-2.5"><span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />Blessing Edmund · Software engineer in {PERSONAL_INFO.location}</p>
-            <h1 className="hero-title text-rise">I turn bold ideas into software people trust<span className="text-accent">.</span></h1>
+            <p className="label text-rise flex items-center gap-2.5"><span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />{PERSONAL_INFO.name} · Software engineer in {PERSONAL_INFO.location}</p>
+            <h1 className="hero-title text-rise">I build software people{'\u00a0'}can rely on<span className="text-accent">.</span></h1>
             <p className="text-rise mt-6 max-w-[57ch] text-base sm:text-lg leading-relaxed text-ink-soft">{PERSONAL_INFO.intro}</p>
             <p className="mt-5 text-sm text-ink-muted">
               Backend &amp; cloud <span className="mx-2 text-accent" aria-hidden="true">/</span> Web applications <span className="mx-2 text-accent" aria-hidden="true">/</span> Data &amp; GIS
@@ -40,10 +40,6 @@ const Home = memo(function Home() {
             </div>
           </div>
           <GlobeExperience />
-        </div>
-        <div className="hero-footnote">
-          <p>Real projects. Clear decisions.</p>
-          <p>Built carefully. Explained honestly.</p>
         </div>
       </div>
     </section>

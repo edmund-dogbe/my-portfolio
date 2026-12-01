@@ -12,7 +12,11 @@ initAnalytics();
 // Track initial page view
 trackPageView(window.location.pathname);
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const container = document.getElementById('root');
+// createRoot replaces the prerendered markup with new nodes. Its entrance animation has already
+// played, so the replacements must not fade in from zero a second time.
+if (container.hasChildNodes()) document.documentElement.classList.add('static-replaced');
+const root = ReactDOM.createRoot(container);
 root.render(
   <React.StrictMode>
     <App />

@@ -1,6 +1,6 @@
 /**
  * Application Constants
- * Centralized configuration for Blessing Edmund's Engineering Portfolio
+ * Centralized configuration for Edmund Blessing's Engineering Portfolio
  */
 
 export const SITE_URL = 'https://devedmund.vercel.app/';
@@ -13,17 +13,18 @@ export const HEADLINE =
 export const CONTACT_EMAIL = 'dogbeblessingkwame@gmail.com';
 
 export const SEO = {
-  title: 'Blessing Edmund | Software Engineer | Backend & Cloud | Web Applications | Data & GIS',
+  title: 'Edmund Blessing | Software Engineer | Backend & Cloud | Web Applications | Data & GIS',
   description:
-    'Meet Blessing Edmund, a software engineer in Accra who builds dependable APIs, web applications, cloud systems, automation, and practical GIS tools.',
+    'Meet Edmund Blessing, a software engineer in Accra who builds dependable APIs, web applications, cloud systems, automation, and practical GIS tools.',
   keywords:
     'Software Engineer, Backend Engineer, Cloud Engineer, Web Application Development, API Engineering, AWS, Terraform, Docker, FastAPI, Django, Python, JavaScript, React, PostgreSQL, DevOps, CI/CD, Automation, QGIS, PostGIS, GeoDjango, GIS, Ghana',
-  ogSiteName: 'Blessing Edmund Portfolio',
+  ogSiteName: 'Edmund Blessing Portfolio',
 };
 
 export const PERSONAL_INFO = {
-  name: 'Blessing Edmund',
-  initials: 'BEKD',
+  // Preferred name. The full legal name stays in `fullName` for formal places.
+  name: 'Edmund Blessing',
+  initials: 'EB',
   fullName: 'Blessing Edmund Kwame Dogbe',
   title: 'Software Engineer',
   headline: HEADLINE,
@@ -59,8 +60,8 @@ export const SOCIAL_LINKS = [
   {
     id: 2,
     platform: 'GitHub',
-    url: 'https://github.com/GeekKwame',
-    handle: '@GeekKwame',
+    url: 'https://github.com/edmund-dogbe',
+    handle: '@edmund-dogbe',
     icon: 'FaGithub',
     label: 'GitHub profile',
   },

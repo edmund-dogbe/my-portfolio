@@ -35,7 +35,7 @@ const Contact = memo(function Contact() {
       number="06"
       label="Contact"
       tone="ink"
-      title="Have a role, an idea, or a stubborn technical problem? Let’s talk."
+      title="Let’s talk about your role or project."
       lede={`${PERSONAL_INFO.availability} I’m based in ${PERSONAL_INFO.location} (${PERSONAL_INFO.timezone}) and comfortable working remotely.`}
     >
       <p className="label !text-paper/70">The quickest way to reach me is by email</p>

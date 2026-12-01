@@ -46,12 +46,12 @@ const HeroGlobe = memo(function HeroGlobe() {
         <span>Explore the globe</span><span>My home / Accra</span>
       </div>
       <div className="hero-globe-stage relative mx-auto aspect-square w-full">
-        {!ready && <GlobeFallback message={unavailable ? 'A quieter view of our world.' : 'Preparing the Earth…'} />}
+        {!ready && <GlobeFallback message={unavailable ? null : 'Preparing the Earth…'} />}
         <div ref={containerRef} className={`globe-canvas ${ready ? 'is-ready' : ''}`} aria-hidden={!ready} inert={!ready ? '' : undefined} />
       </div>
       <div className="globe-location">
         <span className="globe-location-dot" aria-hidden="true" />
-        <span>Calling Accra, Ghana home</span><span className="text-ink-muted">5.60° N / 0.19° W</span>
+        <span>Based in Accra, Ghana</span><span className="text-ink-muted">5.60° N / 0.19° W</span>
       </div>
       {unavailable ? (
         <p className="mt-4 text-center text-sm text-ink-muted" role="status">Interactive Earth is unavailable. You can still explore all my work below.</p>
