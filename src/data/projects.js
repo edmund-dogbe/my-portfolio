@@ -1,7 +1,9 @@
 import fileServiceImage from '../assets/images/portfolio/file-server.webp';
 import yencareImage from '../assets/images/portfolio/yencare-platform.webp';
 import eventConnectImage from '../assets/images/portfolio/event-connect.webp';
-import cocoaBeltImage from '../assets/images/portfolio/ghana-cocoa-belt.png';
+// Cards and inline figures use the 1600px WebP; the enlarge dialog opens the full-resolution PNG.
+import cocoaBeltImage from '../assets/images/portfolio/ghana-cocoa-belt-1600.webp';
+import cocoaBeltFull from '../assets/images/portfolio/ghana-cocoa-belt.png';
 
 /**
  * Focus areas drive the filter on /projects. A project can sit in several.
@@ -24,7 +26,8 @@ export const FOCUS_AREAS = [
  * capability  featured only: the capability this project proves, shown on the homepage card
  * highlight   featured only: one verified engineering fact for the homepage card
  * evidence    optional list of verified facts shown in the case study
- * image       optional; cards fall back to a typographic panel when missing or broken
+ * image       optional; cards fall back to a typographic panel when missing or broken.
+ *             `full` (optional) is a larger file for the enlarge dialog; `src` stays display-sized
  * links       `source` and/or `live`; omit `live` unless the demo is reachable
  */
 export const PROJECTS = [
@@ -42,8 +45,9 @@ export const PROJECTS = [
     highlight: '20 valid farm polygons across nine districts, with no overlapping pairs or missing area and district attributes.',
     image: {
       src: cocoaBeltImage,
-      width: 2572,
-      height: 1818,
+      full: cocoaBeltFull,
+      width: 1600,
+      height: 1131,
       kind: 'diagram',
       caption: 'Western North, Ghana: synthetic farm locations and Hansen tree-cover loss, 2021–2024. Sources: OCHA / HDX; © OpenStreetMap contributors; Hansen/UMD/Google/USGS/NASA.',
       alt: 'Map of Western North showing nine districts, towns, major roads, 20 synthetic farm location markers and annual tree-cover loss from 2021 to 2024.',
