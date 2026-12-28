@@ -3,6 +3,12 @@ import fileServiceShowcase from '../assets/images/showcase/file-service.webp';
 import yencareShowcase from '../assets/images/showcase/yencare.webp';
 import eventConnectShowcase from '../assets/images/showcase/event-connect.webp';
 import cocoaBeltShowcase from '../assets/images/showcase/ghana-cocoa-belt.webp';
+import keylessShowcase from '../assets/images/showcase/keyless.webp';
+import koraShowcase from '../assets/images/showcase/kora.webp';
+import asaseShowcase from '../assets/images/showcase/asase-gis.webp';
+import renalShowcase from '../assets/images/showcase/renal-route.webp';
+import smartShowcase from '../assets/images/showcase/smart-task.webp';
+import terraformedShowcase from '../assets/images/showcase/terraformed.webp';
 import fileServiceImage from '../assets/images/portfolio/file-server.webp';
 import yencareImage from '../assets/images/portfolio/yencare-platform.webp';
 import eventConnectImage from '../assets/images/portfolio/event-connect.webp';
@@ -31,7 +37,7 @@ export const FOCUS_AREAS = [
  * capability  featured only: the capability this project proves, shown on the homepage card
  * highlight   featured only: one verified engineering fact for the homepage card
  * evidence    optional list of verified facts shown in the case study
- * showcase    featured only: realistic image of the project, used on cards and in the case study
+ * showcase    featured and additional: realistic image of the project, for cards and case studies
  * drawing     optional: key in src/components/drawings; the diagram redrawn for both themes
  * image       optional; cards fall back to a typographic panel when missing or broken.
  *             `full` (optional) is a larger file for the enlarge dialog; `src` stays display-sized
@@ -209,6 +215,7 @@ export const PROJECTS = [
     category: 'Security tooling',
     focus: ['tooling', 'cloud'],
     status: 'Open source',
+    showcase: { src: keylessShowcase, width: 960, height: 847, alt: 'Laptop showing a KeyLess scan of the Terraformed repository: two checks pass, score 100 out of 100, Zero-Key Verified.' },
     summary: 'A command-line scanner that spots five common AWS mistakes linked to leaked keys and surprise bills, then gives passing projects a README badge.',
     approach:
       'I check for hardcoded credentials, public S3 buckets, GitHub Actions that use static keys instead of OIDC, overly broad IAM policies, and missing budget alerts. CI runs 42 tests across Python 3.9, 3.11, and 3.12, followed by a smoke test of the scanner itself.',
@@ -223,6 +230,7 @@ export const PROJECTS = [
     category: 'Full-stack',
     focus: ['fullstack', 'backend'],
     status: 'Complete',
+    showcase: { src: koraShowcase, width: 960, height: 847, alt: 'Laptop showing KORA’s home page, with the headline Independent sound from across the continent.' },
     summary: 'A music discovery experience for independent African artists, with full-length Audius streaming and a player that keeps going as you move around the site.',
     approach:
       'Django creates short-lived signed stream URLs only when they are needed and never stores them. Per-client rate limits and timeouts protect the integration. CI runs 73 Django tests and 17 Node tests against PostgreSQL 16, then checks for missing migrations.',
@@ -239,6 +247,7 @@ export const PROJECTS = [
     category: 'Geospatial',
     focus: ['geospatial', 'backend'],
     status: 'Prototype',
+    showcase: { src: asaseShowcase, width: 960, height: 847, alt: 'Laptop showing the Asase GIS parcel list returned by its API as GeoJSON.' },
     summary: 'A web map for exploring synthetic farm and forest parcels in Ghana, stored as PostGIS polygons and served to Leaflet as GeoJSON.',
     approach:
       'I calculate areas in hectares by reprojecting every polygon to UTM zone 30N instead of measuring in degrees. A GeoJSON endpoint supports bulk parcel imports, Docker Compose starts PostGIS and the app together, and CI runs Ruff and pytest against a PostGIS service.',
@@ -253,6 +262,7 @@ export const PROJECTS = [
     category: 'Backend',
     focus: ['backend'],
     status: 'Prototype',
+    showcase: { src: renalShowcase, width: 960, height: 847, alt: 'Tablet showing the Renal Route dispatch board with six demo trips assigned to vehicles.' },
     summary: 'A prototype for arranging non-emergency dialysis transport, from clinic referrals to vehicle assignment for both legs of the journey.',
     approach:
       'I built the API with FastAPI, SQLAlchemy 2, and Pydantic 2, then containerised it with Docker. Gemini, OpenAI, and Claude sit behind one interchangeable interface. CI runs Ruff and 18 pytest tests, and all demo data is invented.',
@@ -267,6 +277,7 @@ export const PROJECTS = [
     category: 'Serverless',
     focus: ['serverless', 'cloud'],
     status: 'Complete',
+    showcase: { src: smartShowcase, width: 960, height: 847, alt: 'Monitor showing the DynamoDB Tasks table with one created task.' },
     summary: 'A serverless notification flow where one API request reaches DynamoDB, SNS, SQS, and EventBridge without making the client wait for every downstream task.',
     approach:
       'API Gateway invokes an ingestion Lambda. SNS and SQS failures are logged without failing the original request, while a CloudWatch alarm watches for Lambda errors. AWS SAM defines the system, and CI runs pytest with moto before validating the template.',
@@ -281,6 +292,7 @@ export const PROJECTS = [
     category: 'Infrastructure as code',
     focus: ['cloud', 'tooling'],
     status: 'Practice project',
+    showcase: { src: terraformedShowcase, width: 960, height: 847, alt: 'Monitor showing the deployed Terraformed site, headlined This page deployed itself.' },
     summary: 'A static site on private S3 behind CloudFront, deployed from GitHub Actions without storing a long-lived AWS access key.',
     approach:
       'Each workflow run assumes an IAM role through GitHub’s OIDC provider and receives temporary STS credentials. Terraform manages the bucket, CloudFront with Origin Access Control, the ACM certificate, and the Route 53 records.',

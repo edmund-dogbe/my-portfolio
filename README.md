@@ -2,7 +2,7 @@
 
 **Live site:** [dogbe.dev](https://dogbe.dev)
 
-Production software engineering portfolio built with React, Vite, and Tailwind CSS: a homepage with an interactive Three.js globe, selected projects, evidence-backed services, skills, professional experience, and contact paths, plus a `/projects` page with every project. Dark mode is the default; the visitor’s saved light or dark preference takes priority. Both pages are prerendered to HTML at build time.
+Production software engineering portfolio built with React, Vite, and Tailwind CSS: a homepage with an interactive Three.js globe, selected projects, evidence-backed services and tools, professional experience, and contact paths, plus a `/projects` page with every project. Dark mode is the default; the visitor’s saved light or dark preference takes priority. Both pages are prerendered to HTML at build time.
 
 See [docs/PORTFOLIO.md](docs/PORTFOLIO.md) for how the site is structured, how the theme works, and how to add or update a project.
 

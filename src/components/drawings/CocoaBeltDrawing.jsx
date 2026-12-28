@@ -14,16 +14,16 @@ export default function CocoaBeltDrawing() {
         {FARMS.map(([x, y]) => (
           <path key={`${x}-${y}`} className="farm" transform={`translate(${12 + x * SCALE} ${16 + y * SCALE})`} d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z" />
         ))}
-        <g fontSize="14">
+        <g fontSize="15">
           <path className="farm" transform="translate(222 45)" d="M0 -7L7 0L0 7L-7 0Z" />
           <text x="236" y="50">20 synthetic</text>
           <text x="236" y="68">farm plots</text>
         </g>
-        <g fontSize="14">
+        <g fontSize="15">
           <path className="stop" style={{ strokeWidth: 2 }} d={`M196 238V244H${196 + BAR}V238`} />
           <text x="196" y="230">40 km</text>
-          <text className="soft" x="196" y="268" fontSize="13">Boundaries:</text>
-          <text className="soft" x="196" y="285" fontSize="13">OCHA / HDX</text>
+          <text className="soft" x="196" y="268" fontSize="14.5">Boundaries:</text>
+          <text className="soft" x="196" y="285" fontSize="14.5">OCHA / HDX</text>
         </g>
       </svg>
     </div>

@@ -8,7 +8,7 @@ Two pages, prerendered at build time and enhanced by a small client-side router 
 
 | Path | Component | Contents |
 |---|---|---|
-| `/` | `src/pages/HomePage.jsx` | Hero, selected projects, services, skills, experience, about, contact |
+| `/` | `src/pages/HomePage.jsx` | Hero, selected projects, services, experience, about, contact |
 | `/projects` | `src/pages/ProjectsPage.jsx` | Every project: case studies, more projects, experiments |
 | anything else | `src/pages/NotFoundPage.jsx` | 404 with links back |
 
@@ -19,7 +19,7 @@ src/
 ├── components/              # sections and shared UI
 │   ├── FeaturedProjects.jsx # homepage lead project and project cards
 │   ├── drawings/           # project diagrams redrawn in the site palette
-│   ├── Services.jsx         # five evidence-backed client service categories
+│   ├── Services.jsx         # five services with their tools and evidence
 │   ├── ProjectThumb.jsx     # drawing or screenshot for a project, with a text fallback
 │   ├── ProjectLinks.jsx     # live demo / source links
 │   ├── Link.jsx             # internal link that routes without a reload
@@ -42,7 +42,8 @@ Use `<Link to="/path">` for internal links. Links to homepage sections from othe
 
 ## Theme
 
-- Colours are CSS variables in `src/index.css` (`:root` for light, `.dark` for dark), stored as space-separated RGB so Tailwind opacity modifiers work (`bg-ink/80`). Tailwind maps them in `tailwind.config.js`: `paper`, `ink`, `rule`, `accent`, `signal`. Use these names instead of raw colours so both themes stay consistent.
+- Colours are CSS variables in `src/index.css` (`:root` for light, `.dark` for dark), stored as space-separated RGB so Tailwind opacity modifiers work (`bg-ink/80`). Tailwind maps them in `tailwind.config.js`: `paper`, `ink`, `rule`, `accent`, `signal`. Use these names instead of raw colours so both themes stay consistent. Every section, Contact included, sits on the page colour.
+- Every homepage section uses `Section.jsx`: heading, introduction, and content on one left edge. Labels are sentence case, and items are numbered only when order matters.
 - `public/theme-init.js` runs in `<head>` before the page renders. It reads the saved choice from `localStorage` (`theme`), defaults to dark mode, and sets the `dark` class on `<html>`. It is an external file because the Content-Security-Policy in `vercel.json` blocks inline scripts.
 - `src/theme/ThemeProvider.jsx` owns the theme in React. First visits use dark mode; after the visitor uses the switch, the saved choice wins. Other open tabs update through the `storage` event.
 - While switching, the `theme-switching` class turns transitions off for one frame so every colour changes at once. Elements that should still animate (the switch knob) carry `data-theme-motion`.
@@ -62,13 +63,13 @@ Order within a tier is the order in the array. Keep three or four projects featu
 
 ## Services and experience
 
-- `src/components/Services.jsx` translates verified project and work evidence into five client-facing service categories. Every category must keep at least one real evidence link; do not add a service solely for keyword coverage.
-- `src/components/Experience.jsx` is the single employment timeline. Keep entries ordered by most recent completion date, preserve overlapping roles, and use only responsibilities supported by the résumé or user-supplied evidence.
-- Employer logos belong in `src/assets/images/companies/`, are imported as modules, and use the shared 60 × 60 `RecordEntry` treatment. `logoText` is the resilient fallback when an image fails or no logo is available.
+- `src/components/Services.jsx` lists five services, each with its tools and links to projects that show it. It replaced a separate Skills section that repeated the same links; `#skills` still lands here. Every service must keep at least one real evidence link; do not add a service or tool solely for keyword coverage.
+- `src/components/Experience.jsx` is the single employment timeline. `size: 'lead'` is the current job (most room), `'medium'` is for recent, relevant roles, and entries without a size are one compact row. When the job changes, move `lead` to the new entry. Keep entries ordered by most recent completion date, preserve overlapping roles, and use only responsibilities supported by the résumé or user-supplied evidence.
+- Employer logos belong in `src/assets/images/companies/`, are imported as modules, and sit in full colour on a white tile. Crop empty margins from a logo file so it fills the tile. `logoText` is the resilient fallback when an image fails.
 
 ### Adding or updating a project
 
-1. Copy an existing entry of the same tier and give it a unique `slug`. The slug is its anchor on `/projects` (`/projects#slug`), so changing it breaks existing links, including the "Used in" links in `src/components/Skills.jsx`.
+1. Copy an existing entry of the same tier and give it a unique `slug`. The slug is its anchor on `/projects` (`/projects#slug`), so changing it breaks existing links, including the “See it in” links in `src/components/Services.jsx`.
 2. Set `focus` to one or more ids from `FOCUS_AREAS`; these drive the filter chips on `/projects`. A focus area with no projects hides its chip.
 3. Write `summary` as one sentence on what it does and for whom. For featured projects also write `capability` (what it proves), `highlight` (one engineering fact), and `problem`, `approach`, `decision`.
 4. Only state facts you can point to in the repository: test counts from the test files, resource counts from the Terraform, live URLs you have opened recently. Leave optional fields out rather than guessing.
@@ -79,7 +80,7 @@ Order within a tier is the order in the array. Keep three or four projects featu
 
 ## Showcase images
 
-`src/assets/images/showcase/` holds one realistic image per featured project, 1280px wide WebP. The scenes (laptop, phones, desk) are 3D renders made in Blender; everything on a screen or on paper is a real capture:
+`src/assets/images/showcase/` holds one realistic image per featured (1280px) and additional (960px) project, as WebP. The scenes (devices, desk) are 3D renders made in Blender; everything on a screen or on paper is a real capture:
 
 | Image | What is on it |
 |---|---|
@@ -87,6 +88,12 @@ Order within a tier is the order in the array. Keep three or four projects featu
 | `yencare.webp` | The app’s own home and queue pages at phone size, with an empty queue |
 | `event-connect.webp` | The frontend with the two default events from `list_events.py`, and its registration form |
 | `ghana-cocoa-belt.webp` | The A4 map exported by the project |
+| `keyless.webp` | Output of `keyless scan --no-aws` run on the terraformed-project repository |
+| `kora.webp` | The home page, running locally |
+| `asase-gis.webp` | `/api/parcels/` after `load_demo` |
+| `renal-route.webp` | The dispatch board after submitting the app’s three presets and pressing Auto-Assign |
+| `smart-task.webp` | `screenshots/dynamodb-item.png` from the project repository |
+| `terraformed.webp` | `site/index.html` from the project repository |
 
 Never put invented screens, numbers, or people in these images. The alt text says what the screen shows.
 
@@ -94,7 +101,7 @@ Never put invented screens, numbers, or people in these images. The alt text say
 
 Drawings in `src/components/drawings/` are inline SVG using the theme variables, so they work in both themes. The shared classes are in `src/index.css`: `road` is an allowed request (accent), `refused` and `stop` are a blocked one, `own`, `other`, and `boundary` are the dashed limits a request must be allowed to cross. Do not rely on colour alone: label every outcome.
 
-- Keep text at 13px or larger at the drawn size. Use a `drawing-narrow` and a `drawing-wide` layout when one shape cannot do both; a container query switches at 600px.
+- Keep text at 12px or larger at the drawn size. Use a `drawing-narrow` and a `drawing-wide` layout when one shape cannot do both; a container query switches at 600px.
 - Give the SVG `role="img"` and an `aria-label` that states what happens, not what it looks like.
 - Draw only behaviour the project repository shows. The File Service drawing follows `test_multi_tenant_isolation_prevents_cross_access`; Event-Connect follows the `ApiWebACL` in the SAM template.
 - `useDrawOnce` plays the roads once on scroll. The drawing is complete without it, which covers static HTML and reduced motion.

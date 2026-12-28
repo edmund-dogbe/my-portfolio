@@ -104,6 +104,9 @@ test('responsive layouts, saved themes, navigation, filters, and image dialogs',
   await expect(page.locator('a[href*="github.com/GeekKwame"]')).toHaveCount(0);
   await expect(page.locator('#contact a[href="https://github.com/edmund-dogbe"]')).toHaveCount(1);
   await expect(page.locator('#services li')).toHaveCount(5);
+  // Skills merged into Services; links to the old section must still land.
+  await expect(page.locator('#services #skills')).toHaveCount(1);
+  await expect(page.getByText(/\bResume\b/)).toHaveCount(0); // Spelled "résumé" everywhere.
   await expect(page.locator('#experience')).toContainText('Data Entry, Returns Processing & IT Support Intern');
   await expect(page.locator('#experience img[alt$=" logo"]')).toHaveCount(9);
   const graLogo = page.getByAltText('Ghana Revenue Authority (GRA) logo');

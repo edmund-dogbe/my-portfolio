@@ -1,7 +1,6 @@
 import Home from '../components/Home';
 import FeaturedProjects from '../components/FeaturedProjects';
 import Services from '../components/Services';
-import Skills from '../components/Skills';
 import Experience from '../components/Experience';
 import About from '../components/About';
 import Contact from '../components/Contact';
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Home />
       <FeaturedProjects />
       <Services />
-      <Skills />
       <Experience />
       <About />
       <Contact />

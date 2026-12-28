@@ -13,13 +13,13 @@ const Footer = memo(function Footer() {
   ];
 
   return (
-    <footer className="tone-ink bg-ink text-paper/70">
+    <footer className="text-ink-muted">
       <div className="shell">
-        <div className="border-t border-rule-dark pt-10 pb-24 sm:pb-10 grid gap-8 md:grid-cols-2">
+        <div className="border-t border-rule pt-10 pb-24 sm:pb-10 grid gap-8 md:grid-cols-2">
           <div>
-            <p className="font-display text-2xl text-paper-raised">{PERSONAL_INFO.name}</p>
+            <p className="font-display text-2xl text-ink">{PERSONAL_INFO.name}</p>
             <p className="mt-1 text-sm">{PERSONAL_INFO.title} · {PERSONAL_INFO.location}</p>
-            <SocialIcons source="footer" inverted className="mt-5 gap-3" />
+            <SocialIcons source="footer" className="mt-5 gap-3" />
           </div>
 
           <div className="md:text-right">
@@ -27,16 +27,16 @@ const Footer = memo(function Footer() {
               <ul className="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
                 {links.map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className="inline-flex min-h-[32px] items-center text-sm hover:text-paper-raised transition-colors">
+                    <Link to={item.to} className="inline-flex min-h-[32px] items-center text-sm hover:text-ink transition-colors">
                       {item.name}
                     </Link>
                   </li>
                 ))}
                 <li>
                   <a href={RESUME.path} target="_blank" rel="noopener noreferrer" onClick={() => trackResumeDownload()}
-                    className="inline-flex min-h-[32px] items-center text-sm hover:text-paper-raised transition-colors"
-                    aria-label="Resume, PDF (opens in a new tab)">
-                    Resume <span aria-hidden="true" className="ml-1">↗</span>
+                    className="inline-flex min-h-[32px] items-center text-sm hover:text-ink transition-colors"
+                    aria-label="Résumé, PDF (opens in a new tab)">
+                    Résumé <span aria-hidden="true" className="ml-1">↗</span>
                   </a>
                 </li>
               </ul>

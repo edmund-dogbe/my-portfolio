@@ -1,6 +1,5 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import Section from './Section';
-import RecordEntry from './RecordEntry';
 import m365connectLogo from '../assets/images/companies/m365connect.png';
 import oneHealthLogo from '../assets/images/companies/onehealthtech.png';
 import amalitechLogo from '../assets/images/companies/Amalitech.png';
@@ -19,7 +18,7 @@ const EXPERIENCES = [
     type: 'Full-time',
     duration: 'Sep 2026 – Present',
     location: 'Accra, Ghana · On-site',
-    isCurrent: true,
+    size: 'lead',
     description: 'I build and maintain application architecture, backend services, and business modules, with a steady focus on code quality and dependable systems.',
     skills: ['Software Engineering', 'Backend Development', 'System Architecture'],
     logo: afarinickLogo,
@@ -27,9 +26,10 @@ const EXPERIENCES = [
   },
   {
     id: 'amalitech',
+    size: 'medium',
     title: 'Software Engineering Team Lead',
     company: 'AmaliTech',
-    type: 'Team Lead / Internship',
+    type: 'Internship',
     duration: 'Aug 2026 – Sep 2026',
     location: 'Accra, Ghana · Remote',
     description: 'I led an intern engineering team through the build, turning architecture into clear tasks, reviewing pull requests, and helping the team deliver working services.',
@@ -39,6 +39,7 @@ const EXPERIENCES = [
   },
   {
     id: 'one-health',
+    size: 'medium',
     title: 'Cloud & DevOps Engineer',
     company: 'One Health Global Technologies',
     type: 'Part-time',
@@ -123,20 +124,98 @@ const EXPERIENCES = [
   },
 ];
 
+const bySize = (size) => EXPERIENCES.filter((role) => role.size === size);
+const LEAD = bySize('lead');
+const MEDIUM = bySize('medium');
+const EARLIER = bySize(undefined);
+
+/** Logos are drawn for white, so they sit on a white tile in both themes. */
+function Logo({ role, className }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-rule bg-white ${className}`}>
+      {failed ? (
+        <span aria-hidden="true" className="text-xs font-semibold text-neutral-600">{role.logoText}</span>
+      ) : (
+        <img src={role.logo} alt={`${role.company} logo`} width="96" height="64" loading="lazy" decoding="async"
+          className={`h-full w-full ${role.logoClassName || 'object-contain p-1'}`} onError={() => setFailed(true)} />
+      )}
+    </span>
+  );
+}
+
+function When({ role, className = '' }) {
+  return (
+    <p className={`text-sm text-ink-muted ${className}`}>
+      <span className="font-semibold tabular-nums text-ink">{role.duration}</span>
+      {role.location && <span className="block">{role.location}</span>}
+    </p>
+  );
+}
+
+/** Leaves out the type when the title already says it, as in “Data Science Intern”. */
+const jobTitle = (role) => (!role.type || /\bIntern$/.test(role.title) ? role.title : `${role.title}, ${role.type}`);
+
+/** Current job: the role recruiters ask about first, so it gets the most room. */
+function LeadRole({ role }) {
+  return (
+    <li className="grid gap-x-12 gap-y-6 rounded-2xl border border-rule bg-paper-raised p-6 sm:p-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <Logo role={role} className="h-20 w-28" />
+        <h3 className="mt-6 text-[clamp(1.625rem,1.2rem+1.6vw,2.375rem)] text-ink">{role.company}</h3>
+        <p className="mt-2 text-lg font-medium text-ink-soft">{jobTitle(role)}</p>
+      </div>
+      <div className="lg:self-end">
+        <p className="flex items-center gap-2 text-sm font-medium text-signal">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />Current role
+        </p>
+        <When role={role} className="mt-2" />
+        <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink-soft">{role.description}</p>
+        <p className="stack mt-4">{role.skills.join(' · ')}</p>
+      </div>
+    </li>
+  );
+}
+
+function MediumRole({ role }) {
+  return (
+    <li className="flex flex-col rounded-2xl border border-rule p-6 sm:p-7">
+      <div className="flex items-start justify-between gap-4">
+        <Logo role={role} className="h-14 w-20" />
+        <When role={role} className="text-right" />
+      </div>
+      <h3 className="mt-5 text-[1.375rem] text-ink">{role.company}</h3>
+      <p className="mt-1 font-medium text-ink-soft">{jobTitle(role)}</p>
+      <p className="mt-3 leading-relaxed text-ink-soft">{role.description}</p>
+      <p className="stack mt-4">{role.skills.join(' · ')}</p>
+    </li>
+  );
+}
+
+function EarlierRole({ role }) {
+  return (
+    <li className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 py-5 lg:grid-cols-[3.5rem_minmax(0,4fr)_minmax(0,6fr)_10.5rem] lg:gap-x-6">
+      <Logo role={role} className="h-10 w-14" />
+      <div>
+        <h3 className="text-base tracking-normal text-ink">{role.company}</h3>
+        <p className="mt-0.5 text-sm text-ink-muted">{jobTitle(role)}</p>
+      </div>
+      <When role={role} className="col-start-2 lg:order-last lg:col-start-auto lg:text-right" />
+      <p className="col-start-2 text-[0.9375rem] leading-relaxed text-ink-soft lg:col-start-auto">{role.description}</p>
+    </li>
+  );
+}
+
 const Experience = memo(function Experience() {
   return (
     <Section
       id="experience"
-      number="04"
-      label="Experience"
       title="Where I’ve worked"
       lede="My path has taken me from hands-on IT support to backend engineering, cloud delivery, team leadership, and data work."
     >
-      <ol className="divide-y divide-rule border-y border-rule">
-        {EXPERIENCES.map((experience) => (
-          <RecordEntry key={experience.id} organization={experience.company} {...experience} />
-        ))}
-      </ol>
+      <ul className="space-y-6">{LEAD.map((role) => <LeadRole key={role.id} role={role} />)}</ul>
+      <ul className="mt-6 grid gap-6 md:grid-cols-2">{MEDIUM.map((role) => <MediumRole key={role.id} role={role} />)}</ul>
+      <ul className="mt-10 divide-y divide-rule border-y border-rule">{EARLIER.map((role) => <EarlierRole key={role.id} role={role} />)}</ul>
     </Section>
   );
 });

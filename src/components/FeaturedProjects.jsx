@@ -82,7 +82,6 @@ const FeaturedProjects = memo(function FeaturedProjects() {
   return (
     <Section
       id="work"
-      open
       title="Work I’m proud to share"
       lede="Each project explains the problem, what I built, and why I built it that way."
     >

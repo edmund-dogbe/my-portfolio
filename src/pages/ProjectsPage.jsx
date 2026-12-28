@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ProjectVisual from '../components/ProjectVisual';
 import Tags from '../components/Tags';
+import ProjectThumb from '../components/ProjectThumb';
 import ProjectLinks from '../components/ProjectLinks';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import {
@@ -26,10 +27,11 @@ function readFocus() {
 }
 
 function meta(project) {
-  return [project.category, project.status, project.year].filter(Boolean).join(' · ');
+  const line = [project.category.replace(' · ', ' and '), project.status, project.year].filter(Boolean).join(', ');
+  return line[0] + line.slice(1).toLowerCase();
 }
 
-function CaseStudy({ project, number }) {
+function CaseStudy({ project, eager }) {
   const titleId = `${project.slug}-title`;
   const rows = [
     ['The challenge', project.problem],
@@ -41,11 +43,7 @@ function CaseStudy({ project, number }) {
     <article id={project.slug} aria-labelledby={titleId} className="project-target border-t border-ink pt-6 sm:pt-8">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div className="min-w-0 max-w-2xl">
-          <p className="label">
-            <span className="text-accent-strong">{String(number).padStart(2, '0')}</span>
-            <span aria-hidden="true" className="mx-2 text-ink-faint">/</span>
-            {meta(project)}
-          </p>
+          <p className="label">{meta(project)}</p>
           <h3 id={titleId} className="mt-2 text-ink text-[clamp(1.875rem,1.2rem+2.2vw,3.25rem)] tracking-[-0.03em]">
             {project.title}
           </h3>
@@ -54,7 +52,7 @@ function CaseStudy({ project, number }) {
         <ProjectLinks project={project} />
       </header>
 
-      <ProjectVisual project={project} figureNumber={String(number).padStart(2, '0')} eager={number === 1} className="mt-8" />
+      <ProjectVisual project={project} original eager={eager} className="mt-8" />
 
       <dl className="mt-10 divide-y divide-rule border-y border-rule">
         {rows.map(([term, text]) => (
@@ -91,13 +89,16 @@ function ProjectCard({ project }) {
   const titleId = `${project.slug}-title`;
 
   return (
-    <article id={project.slug} aria-labelledby={titleId} className="project-target flex flex-col rounded-2xl border border-rule p-6 sm:p-7">
+    <article id={project.slug} aria-labelledby={titleId} className="project-target flex flex-col overflow-hidden rounded-2xl border border-rule">
+      <ProjectThumb project={project} className="aspect-[16/10] md:aspect-[34/30]" />
+      <div className="flex flex-1 flex-col border-t border-rule p-6">
       <p className="label">{meta(project)}</p>
-      <h3 id={titleId} className="mt-2 text-[1.5rem] tracking-[-0.02em] text-ink">{project.title}</h3>
+      <h3 id={titleId} className="mt-2 text-[1.375rem] text-ink">{project.title}</h3>
       <p className="mt-3 leading-relaxed text-ink-soft">{project.summary}</p>
       {project.approach && <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{project.approach}</p>}
       <p className="stack mt-5">{project.stack.join(' · ')}</p>
       <ProjectLinks project={project} variant="text" className="mt-auto pt-6" />
+      </div>
     </article>
   );
 }
@@ -164,8 +165,7 @@ export default function ProjectsPage() {
   return (
     <div className="shell pt-28 pb-24 sm:pt-32 lg:pt-36">
       <header className="max-w-3xl">
-        <p className="label">Projects</p>
-        <h1 className="section-title mt-3">The work, the thinking, and the lessons behind it</h1>
+        <h1 className="section-title">The work, the thinking, and the lessons behind it</h1>
         <p className="lede mt-5">
           Here are {PROJECTS.length} projects at different stages, from detailed case studies to smaller experiments.
           I’ve included the source for every one so you can look beyond the screenshots.
@@ -174,11 +174,11 @@ export default function ProjectsPage() {
 
       <div role="group" aria-label="Filter projects by focus" className="mt-10 flex flex-wrap gap-2.5">
         <button type="button" className="chip" aria-pressed={focus === ALL} onClick={() => setFocus(ALL)}>
-          All <span className="font-mono text-meta opacity-70">{PROJECTS.length}</span>
+          All <span className="text-meta tabular-nums opacity-70">{PROJECTS.length}</span>
         </button>
         {AREAS.map((area) => (
           <button key={area.id} type="button" className="chip" aria-pressed={focus === area.id} onClick={() => setFocus(area.id)}>
-            {area.label} <span className="font-mono text-meta opacity-70">{COUNTS[area.id]}</span>
+            {area.label} <span className="text-meta tabular-nums opacity-70">{COUNTS[area.id]}</span>
           </button>
         ))}
       </div>
@@ -194,8 +194,8 @@ export default function ProjectsPage() {
           <Group id="case-studies" title="Case studies" count={featured.length}
             lede="A closer look at the challenge, what I built, and the choices that shaped the result.">
             <div className="space-y-20 sm:space-y-24">
-              {featured.map((project) => (
-                <CaseStudy key={project.slug} project={project} number={FEATURED_PROJECTS.indexOf(project) + 1} />
+              {featured.map((project, i) => (
+                <CaseStudy key={project.slug} project={project} eager={i === 0} />
               ))}
             </div>
           </Group>
@@ -203,7 +203,7 @@ export default function ProjectsPage() {
 
         {additional.length > 0 && (
           <Group id="more-projects" title="More projects" count={additional.length}>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {additional.map((project) => <ProjectCard key={project.slug} project={project} />)}
             </div>
           </Group>

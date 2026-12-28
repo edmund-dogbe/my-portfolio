@@ -158,9 +158,9 @@ function NavBar({ path }) {
             rel="noopener noreferrer"
             onClick={() => trackResumeDownload()}
             className="hidden sm:inline-flex btn-secondary !min-h-[40px] !px-4 !text-sm"
-            aria-label="Resume, PDF (opens in a new tab)"
+            aria-label="Résumé, PDF (opens in a new tab)"
           >
-            Resume <span aria-hidden="true">↗</span>
+            Résumé <span aria-hidden="true">↗</span>
           </a>
 
           <ThemeToggle />
@@ -195,9 +195,8 @@ function NavBar({ path }) {
                       to={link.href}
                       onClick={() => close(false)}
                       aria-current={current ? (link.route ? 'page' : 'location') : undefined}
-                      className="flex items-baseline gap-4 py-4"
+                      className="block py-4"
                     >
-                      <span className="font-mono text-meta text-accent-strong">{String(i + 1).padStart(2, '0')}</span>
                       <span className={`font-sans font-black tracking-[-0.03em] text-[2rem] leading-tight ${current ? 'text-ink-muted' : 'text-ink'}`}>
                         {link.name}
                       </span>
@@ -212,7 +211,7 @@ function NavBar({ path }) {
                 <a href={RESUME.path} target="_blank" rel="noopener noreferrer"
                   onClick={() => { trackResumeDownload(); close(false); }}
                   className="flex min-h-[44px] items-center justify-between text-ink">
-                  Resume (PDF) <span aria-hidden="true" className="text-ink-muted">↗</span>
+                  Résumé (PDF) <span aria-hidden="true" className="text-ink-muted">↗</span>
                 </a>
               </li>
               <li>

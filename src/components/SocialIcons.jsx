@@ -5,11 +5,7 @@ import { trackSocialClick } from '../utils/analytics';
 const ICONS = { FaLinkedin: FaLinkedinIn, FaGithub, FaEnvelope };
 
 /** Row of round outlined icon buttons for every social link. */
-function SocialIcons({ source = 'hero', inverted = false, className = '' }) {
-  const tone = inverted
-    ? 'border-paper/30 text-paper-raised hover:border-paper-raised'
-    : 'border-ink/25 text-ink hover:border-ink';
-
+function SocialIcons({ source = 'hero', className = '' }) {
   return (
     <ul className={`flex flex-wrap items-center gap-4 ${className}`}>
       {SOCIAL_LINKS.map((link) => {
@@ -25,7 +21,7 @@ function SocialIcons({ source = 'hero', inverted = false, className = '' }) {
               aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
               title={link.platform}
               className={`inline-flex h-12 w-12 items-center justify-center rounded-full border opacity-70
-                transition-[opacity,transform,border-color] duration-300 hover:opacity-100 hover:scale-110 ${tone}`}
+                transition-[opacity,transform,border-color] duration-300 hover:opacity-100 hover:scale-110 border-ink/25 text-ink hover:border-ink`}
             >
               {Icon && <Icon size={18} aria-hidden="true" />}
             </a>

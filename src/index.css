@@ -11,14 +11,11 @@
     --ink: 10 10 10;
     --ink-soft: 38 38 38;
     --ink-muted: 92 92 92;
-    --ink-faint: 154 154 154;
     --rule: 229 229 229;
     --rule-strong: 199 199 199;
-    --rule-dark: 42 42 42;
     /* One restrained accent for interactive and structural cues; text uses ink. */
     --accent: 22 101 74;
     --accent-strong: 22 101 74;
-    --accent-light: 110 207 160;
     --signal: 21 128 61;
     color-scheme: light;
   }
@@ -30,13 +27,10 @@
     --ink: 245 245 245;
     --ink-soft: 212 212 212;
     --ink-muted: 164 179 184;
-    --ink-faint: 92 92 92;
     --rule: 40 52 58;
     --rule-strong: 66 83 91;
-    --rule-dark: 42 42 42;
     --accent: 110 207 160;
     --accent-strong: 110 207 160;
-    --accent-light: 110 207 160;
     --signal: 74 222 128;
     color-scheme: dark;
   }
@@ -46,14 +40,6 @@
   .theme-switching *::before,
   .theme-switching *::after {
     transition: none !important;
-  }
-
-  /* Inverted blocks stay dark in dark mode instead of flipping to white. */
-  .dark .tone-ink {
-    --ink: 20 20 20;
-    --paper: 245 245 245;
-    --paper-raised: 255 255 255;
-    border-top: 1px solid rgb(38 38 38);
   }
 
   html {
@@ -103,10 +89,6 @@
     outline-offset: 3px;
   }
 
-  .tone-ink :focus-visible {
-    outline-color: rgb(var(--paper-raised));
-  }
-
   ::selection {
     background-color: rgb(var(--ink));
     color: rgb(var(--paper));
@@ -144,18 +126,17 @@
     pointer-events: none;
   }
 
-  /* Small structural labels: uppercase, tracked, quiet */
+  /* Small supporting line: category, status, or count */
   .label {
-    @apply font-sans text-[0.75rem] font-bold uppercase text-ink-muted;
-    letter-spacing: 0.08em;
+    @apply font-sans text-[0.9375rem] font-medium text-ink-muted;
   }
 
   .section-title {
     @apply font-sans text-ink;
     font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
   }
 
   .lede {
@@ -203,34 +184,6 @@
 
   .chip[aria-pressed='true'] {
     @apply border-ink bg-ink text-paper;
-  }
-
-  /* Monochrome until hovered, then a slight tilt into colour */
-  .grayscale-hover {
-    transition: filter 500ms ease, transform 500ms ease;
-  }
-
-  @media (hover: hover) {
-    .grayscale-hover { filter: grayscale(100%); }
-
-    .grayscale-hover:hover,
-    .group:hover .grayscale-hover {
-      filter: grayscale(0%);
-      transform: rotate(2deg) scale(1.02);
-    }
-  }
-
-  /* Text sits at 20% and a solid fill sweeps across it left to right */
-  .text-reveal {
-    color: rgb(var(--ink) / 0.2);
-    background: linear-gradient(rgb(var(--ink)), rgb(var(--ink))) 0 0 / 0% 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: text-reveal 1.1s ease-out forwards;
-  }
-
-  @keyframes text-reveal {
-    to { background-size: 100% 100%; }
   }
 
   .text-rise {
@@ -345,7 +298,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .text-rise { animation: none; }
-  .text-reveal { animation: none; background-size: 100% 100%; }
   .scribble-frame { animation: none; }
 }
 

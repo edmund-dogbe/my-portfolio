@@ -26,20 +26,15 @@ module.exports = {
           DEFAULT: themed('ink'),
           soft: themed('ink-soft'),
           muted: themed('ink-muted'),
-          // Decorative glyphs only — fails AA as text.
-          faint: themed('ink-faint'),
         },
         rule: {
           DEFAULT: themed('rule'),
           strong: themed('rule-strong'),
-          dark: themed('rule-dark'),
         },
         accent: {
           DEFAULT: themed('accent'),
           strong: themed('accent-strong'),
           soft: 'rgb(var(--accent) / 0.10)',
-          // For text and focus rings on ink backgrounds.
-          light: themed('accent-light'),
         },
         signal: {
           DEFAULT: themed('signal'),

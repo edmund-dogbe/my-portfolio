@@ -44,7 +44,7 @@ export default function FileServiceDrawing() {
           <text x="106" y="176">Tenant A</text>
           <text x="106" y="284">Tenant B</text>
         </g>
-        <g fontSize="14">
+        <g fontSize="15">
           <text className="soft" x="106" y="224">Its own file: gets a link</text>
           <text className="soft" x="106" y="332">Hidden from Tenant A</text>
         </g>

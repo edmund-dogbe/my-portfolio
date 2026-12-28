@@ -80,7 +80,6 @@ export const SOCIAL_LINKS = [
  * `route` marks a separate page.
  */
 export const NAVIGATION_LINKS = [
-  { id: 'work', name: 'Work', href: '/#work', section: 'work' },
   { id: 'services', name: 'Services', href: '/#services', section: 'services' },
   { id: 'projects', name: 'Projects', href: '/projects', route: '/projects' },
   { id: 'experience', name: 'Experience', href: '/#experience', section: 'experience' },
@@ -88,14 +87,13 @@ export const NAVIGATION_LINKS = [
   { id: 'contact', name: 'Contact', href: '/#contact', section: 'contact' },
 ];
 
-/** Homepage sections in order, with their numbers for section headers and the footer index. */
+/** Homepage sections in order, for the footer index. */
 export const SECTION_INDEX = [
-  { number: '01', name: 'Work', to: 'work' },
-  { number: '02', name: 'Services', to: 'services' },
-  { number: '03', name: 'Skills', to: 'skills' },
-  { number: '04', name: 'Experience', to: 'experience' },
-  { number: '05', name: 'About', to: 'about' },
-  { number: '06', name: 'Contact', to: 'contact' },
+  { name: 'Work', to: 'work' },
+  { name: 'Services', to: 'services' },
+  { name: 'Experience', to: 'experience' },
+  { name: 'About', to: 'about' },
+  { name: 'Contact', to: 'contact' },
 ];
 
 export const RESUME = {

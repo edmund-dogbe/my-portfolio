@@ -23,7 +23,7 @@ export default function EventConnectDrawing() {
           <text x="54" y="279">DynamoDB</text>
           <text className="outcome" x="270" y="164" textAnchor="end">Blocked</text>
         </g>
-        <g fontSize="14">
+        <g fontSize="15">
           <text className="soft" x="302" y="22" textAnchor="end">Skipping CloudFront</text>
           <text className="soft" x="54" y="117">adds a secret</text>
           <text className="soft" x="98" y="198">checks the secret</text>

@@ -2,11 +2,11 @@ import { useRef, useState } from 'react';
 import { FaExpand, FaTimes } from 'react-icons/fa';
 
 /**
- * Project image with a numbered caption. Clicking opens the full-resolution
+ * Project image with a caption. Clicking opens the full-resolution
  * image in a native <dialog>, which provides focus handling and Escape-to-close.
  * `thumb` shows it small beside its caption, for originals that sit next to a redrawn version.
  */
-function Figure({ image, number, compact = false, thumb = false, eager = false }) {
+function Figure({ image, compact = false, thumb = false, eager = false }) {
   const dialogRef = useRef(null);
   const [failed, setFailed] = useState(false);
 
@@ -24,7 +24,7 @@ function Figure({ image, number, compact = false, thumb = false, eager = false }
         className={`group relative block rounded-xl border border-rule-strong overflow-hidden cursor-zoom-in ${thumb ? 'w-32 shrink-0 sm:w-40' : 'w-full'} ${
           isDiagram ? 'bg-white' : 'bg-paper-sunk'
         }`}
-        aria-label={`Enlarge figure ${number}: ${image.caption}`}
+        aria-label={`Enlarge figure: ${image.caption}`}
       >
         <img
           src={image.src}
@@ -46,8 +46,7 @@ function Figure({ image, number, compact = false, thumb = false, eager = false }
       </button>
 
       {!compact && (
-        <figcaption className={`${thumb ? '' : 'mt-3'} flex gap-3 text-sm text-ink-muted`}>
-          <span className="font-mono text-meta text-ink shrink-0 pt-px">Fig. {number}</span>
+        <figcaption className={`${thumb ? '' : 'mt-3'} text-sm text-ink-muted`}>
           <span className="min-w-0 [overflow-wrap:anywhere]">{image.caption}</span>
         </figcaption>
       )}
@@ -69,7 +68,6 @@ function Figure({ image, number, compact = false, thumb = false, eager = false }
           />
           <div className="flex items-center justify-between gap-4 bg-ink text-paper-raised px-4 py-3">
             <p className="text-sm">
-              <span className="font-mono text-meta text-accent-light mr-3">Fig. {number}</span>
               {image.caption}
             </p>
             <button
