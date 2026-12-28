@@ -1,3 +1,8 @@
+// Rendered scenes with real captures of each project on screen. See docs/PORTFOLIO.md, “Showcase images”.
+import fileServiceShowcase from '../assets/images/showcase/file-service.webp';
+import yencareShowcase from '../assets/images/showcase/yencare.webp';
+import eventConnectShowcase from '../assets/images/showcase/event-connect.webp';
+import cocoaBeltShowcase from '../assets/images/showcase/ghana-cocoa-belt.webp';
 import fileServiceImage from '../assets/images/portfolio/file-server.webp';
 import yencareImage from '../assets/images/portfolio/yencare-platform.webp';
 import eventConnectImage from '../assets/images/portfolio/event-connect.webp';
@@ -26,49 +31,17 @@ export const FOCUS_AREAS = [
  * capability  featured only: the capability this project proves, shown on the homepage card
  * highlight   featured only: one verified engineering fact for the homepage card
  * evidence    optional list of verified facts shown in the case study
+ * showcase    featured only: realistic image of the project, used on cards and in the case study
+ * drawing     optional: key in src/components/drawings; the diagram redrawn for both themes
  * image       optional; cards fall back to a typographic panel when missing or broken.
  *             `full` (optional) is a larger file for the enlarge dialog; `src` stays display-sized
  * links       `source` and/or `live`; omit `live` unless the demo is reachable
  */
 export const PROJECTS = [
   {
-    slug: 'ghana-cocoa-belt',
-    tier: 'featured',
-    title: 'Ghana Cocoa Belt: Mapping Western North',
-    shortTitle: 'Ghana Cocoa Belt',
-    category: 'Geospatial · Cartography',
-    capability: 'Spatial analysis and documented data quality',
-    focus: ['geospatial'],
-    status: 'Learning project',
-    year: '2026',
-    summary: 'A hands-on QGIS study that places 20 synthetic cocoa plots in Western North alongside districts, roads, towns, and mapped tree cover loss.',
-    highlight: '20 valid farm polygons across nine districts, with no overlapping pairs or missing area and district attributes.',
-    image: {
-      src: cocoaBeltImage,
-      full: cocoaBeltFull,
-      width: 1600,
-      height: 1131,
-      kind: 'diagram',
-      caption: 'Western North, Ghana: synthetic farm locations and Hansen tree-cover loss, 2021–2024. Sources: OCHA / HDX; © OpenStreetMap contributors; Hansen/UMD/Google/USGS/NASA.',
-      alt: 'Map of Western North showing nine districts, towns, major roads, 20 synthetic farm location markers and annual tree-cover loss from 2021 to 2024.',
-    },
-    problem: 'I wanted a reproducible map that made the training farms easy to understand in relation to district boundaries, roads, towns, and forest change, without hiding the limits of the data.',
-    approach: 'I focused on Western North and its nine districts, clipped OpenStreetMap roads and settlements, and moved the analysis layers into UTM zone 30N. I calculated farm areas, joined every plot to its district, clipped the Hansen loss-year data, and packaged the finished layers in a GeoPackage. A PyQGIS script exports the attributed A4 map.',
-    decision: 'I used EPSG:32630 so area measurements would be meaningful in metres and preserved the categorical loss-year values during raster reprojection. The farms are synthetic training data, and the forest-loss layer adds context rather than proving deforestation or compliance status.',
-    evidence: [
-      '20 synthetic plots covering 71.6 ha across nine districts; zero invalid geometries, overlaps, missing areas or missing district joins.',
-      'Six vector layers and the forest-loss raster are included with relative paths, source licences and a CRS decision guide.',
-      'The project reopens with all layers valid; the export script rebuilds the A4 PDF and PNG from the included data.',
-    ],
-    stack: ['QGIS', 'PyQGIS', 'GeoPackage', 'GDAL', 'Spatial joins', 'CRS transformation'],
-    links: {
-      source: 'https://github.com/edmund-dogbe/ghana-cocoa-belt-qgis',
-      map: '/ghana-cocoa-belt.pdf',
-    },
-  },
-  {
     slug: 'file-service',
     tier: 'featured',
+    drawing: 'file-service',
     title: 'Multi-Tenant File Service API',
     shortTitle: 'File Service API',
     category: 'Backend · Cloud',
@@ -77,6 +50,12 @@ export const PROJECTS = [
     status: 'Complete',
     summary: 'A FastAPI service that gives clients secure S3 upload and download links, keeping large file bytes out of the API while isolating every tenant.',
     highlight: 'Cross-tenant reads return 404, so one tenant cannot even confirm that another tenant’s file exists.',
+    showcase: {
+      src: fileServiceShowcase,
+      width: 1280,
+      height: 1006,
+      alt: 'Laptop showing the File Service API after Tenant A asks for Tenant B’s file: Error, Not Found.',
+    },
     image: {
       src: fileServiceImage,
       width: 1508,
@@ -110,6 +89,12 @@ export const PROJECTS = [
     status: 'Team project',
     summary: 'A simpler way for KNUST students to book clinic appointments, join a live virtual queue, and check in with a reference code instead of a password.',
     highlight: 'The current repository documents 471 backend tests and 34 authored Playwright scenarios, with the browser suite running in CI against MongoDB.',
+    showcase: {
+      src: yencareShowcase,
+      width: 1280,
+      height: 1129,
+      alt: 'Two phones showing YɛnCare: the home screen that says Akwaaba, and the page for checking your place in the live queue.',
+    },
     image: {
       src: yencareImage,
       width: 1485,
@@ -138,6 +123,7 @@ export const PROJECTS = [
   {
     slug: 'event-connect',
     tier: 'featured',
+    drawing: 'event-connect',
     title: 'Event-Connect: Serverless Event Registration',
     shortTitle: 'Event-Connect',
     category: 'Serverless',
@@ -146,6 +132,12 @@ export const PROJECTS = [
     status: 'Capstone',
     summary: 'A serverless event registration system where guests can discover an event, register, and receive a ticket without exposing the underlying AWS API.',
     highlight: 'Requests that bypass CloudFront are rejected twice: by the WAF, and again by the Lambda origin-secret check.',
+    showcase: {
+      src: eventConnectShowcase,
+      width: 1280,
+      height: 1129,
+      alt: 'Laptop showing the Event-Connect event catalogue beside a phone with the registration form open.',
+    },
     image: {
       src: eventConnectImage,
       width: 1536,
@@ -166,6 +158,48 @@ export const PROJECTS = [
     ],
     stack: ['AWS SAM', 'CloudFront', 'Lambda', 'DynamoDB', 'WAF', 'SES', 'SNS', 'Python'],
     links: { source: 'https://github.com/edmund-dogbe/event-registration-system-sam' },
+  },
+  {
+    slug: 'ghana-cocoa-belt',
+    tier: 'featured',
+    drawing: 'ghana-cocoa-belt',
+    title: 'Ghana Cocoa Belt: Mapping Western North',
+    shortTitle: 'Ghana Cocoa Belt',
+    category: 'Geospatial · Cartography',
+    capability: 'Spatial analysis and documented data quality',
+    focus: ['geospatial'],
+    status: 'Learning project',
+    year: '2026',
+    summary: 'A hands-on QGIS study that places 20 synthetic cocoa plots in Western North alongside districts, roads, towns, and mapped tree cover loss.',
+    highlight: '20 valid farm polygons across nine districts, with no overlapping pairs or missing area and district attributes.',
+    showcase: {
+      src: cocoaBeltShowcase,
+      width: 1280,
+      height: 1129,
+      alt: 'The Ghana Cocoa Belt map printed on paper, on a wooden desk with a ruler and pencil.',
+    },
+    image: {
+      src: cocoaBeltImage,
+      full: cocoaBeltFull,
+      width: 1600,
+      height: 1131,
+      kind: 'diagram',
+      caption: 'Western North, Ghana: synthetic farm locations and Hansen tree-cover loss, 2021–2024. Sources: OCHA / HDX; © OpenStreetMap contributors; Hansen/UMD/Google/USGS/NASA.',
+      alt: 'Map of Western North showing nine districts, towns, major roads, 20 synthetic farm location markers and annual tree-cover loss from 2021 to 2024.',
+    },
+    problem: 'I wanted a reproducible map that made the training farms easy to understand in relation to district boundaries, roads, towns, and forest change, without hiding the limits of the data.',
+    approach: 'I focused on Western North and its nine districts, clipped OpenStreetMap roads and settlements, and moved the analysis layers into UTM zone 30N. I calculated farm areas, joined every plot to its district, clipped the Hansen loss-year data, and packaged the finished layers in a GeoPackage. A PyQGIS script exports the attributed A4 map.',
+    decision: 'I used EPSG:32630 so area measurements would be meaningful in metres and preserved the categorical loss-year values during raster reprojection. The farms are synthetic training data, and the forest-loss layer adds context rather than proving deforestation or compliance status.',
+    evidence: [
+      '20 synthetic plots covering 71.6 ha across nine districts; zero invalid geometries, overlaps, missing areas or missing district joins.',
+      'Six vector layers and the forest-loss raster are included with relative paths, source licences and a CRS decision guide.',
+      'The project reopens with all layers valid; the export script rebuilds the A4 PDF and PNG from the included data.',
+    ],
+    stack: ['QGIS', 'PyQGIS', 'GeoPackage', 'GDAL', 'Spatial joins', 'CRS transformation'],
+    links: {
+      source: 'https://github.com/edmund-dogbe/ghana-cocoa-belt-qgis',
+      map: '/ghana-cocoa-belt.pdf',
+    },
   },
   {
     slug: 'keyless',

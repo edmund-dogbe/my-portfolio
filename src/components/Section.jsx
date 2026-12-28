@@ -4,9 +4,22 @@
  * a content column. `aside` renders extra margin content such as a local index.
  * `wide` lets the children span the full width below the heading, for grids
  * that would be cramped inside the content column.
+ * `open` drops the margin column and its number: heading and content share one left edge.
  */
-function Section({ id, number, label, title, lede, aside, tone = 'paper', wide = false, children }) {
+function Section({ id, number, label, title, lede, aside, tone = 'paper', wide = false, open = false, children }) {
   const isInk = tone === 'ink';
+
+  if (open) {
+    return (
+      <section id={id} aria-labelledby={`${id}-title`} className="border-t border-rule">
+        <div className="shell py-14 sm:py-24 lg:py-28">
+          <h2 id={`${id}-title`} data-reveal className="section-title">{title}</h2>
+          {lede && <p className="lede mt-4">{lede}</p>}
+          <div className="mt-10 sm:mt-14">{children}</div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

@@ -251,6 +251,23 @@ test('a selected country, including Ghana, stands out from its neighbours', asyn
   expect(distance, `Ghana ${ghana.map(Math.round)} vs Côte d'Ivoire ${ivoire.map(Math.round)}`).toBeGreaterThan(180); // white selection measured 246, the old mint 110
 });
 
+test('Work leads with File Service, and its drawing always ends complete', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#work h3')).toHaveText([/File Service/, /YɛnCare/, /Event-Connect/, /Ghana Cocoa Belt/]);
+  const lead = page.locator('#work article').first();
+  await expect(lead.getByRole('img', { name: /404, not 403/ })).toHaveCount(1); // One layout per width.
+  await lead.locator('.drawing').scrollIntoViewIfNeeded();
+  await expect(lead.locator('.drawing')).toHaveClass(/is-playing/);
+  // The finished drawing has no leftover animation state, so it cannot replay or stay half drawn.
+  await expect(lead.locator('.drawing')).not.toHaveClass(/is-(armed|playing)/);
+  await expect(lead.locator('.drawing-wide .outcome').first()).toHaveCSS('opacity', '1');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(300);
+  await expect(lead.locator('.drawing')).not.toHaveClass(/is-(armed|playing)/);
+});
+
 test('project deep links land just below the header', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/projects/#yencare');
@@ -370,7 +387,7 @@ test('Three.js never blocks the app, loads only near the Earth, and never on /pr
   await page.getByRole('button', { name: /Geospatial/ }).click();
   await expect(page).toHaveURL(/focus=geospatial/);
   expect(requested, 'no globe code on /projects').toEqual([]);
-  // At 320 x 568 the Earth is beyond the 200px load margin.
+  // At 320 x 568 the Earth is beyond the 100px load margin.
   await page.goto('/');
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.locator('#mobile-menu')).toBeVisible();

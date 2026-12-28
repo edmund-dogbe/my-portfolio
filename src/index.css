@@ -300,42 +300,88 @@
 
 /* Hero and Earth share the site's existing type and mint accent. */
 @layer components {
-  .hero-grid { display: grid; align-items: center; gap: 3rem; }
-  .hero-title { max-width: 15ch; margin-top: 1.7rem; font-family: 'Cal Sans', sans-serif; font-weight: 400; font-size: clamp(3rem, 5.35vw, 5.1rem); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+  .hero-grid { display: grid; align-items: center; gap: 1rem; }
+  .hero-title { max-width: 15ch; margin-top: 1rem; font-family: 'Cal Sans', sans-serif; font-weight: 400; font-size: clamp(min(3rem, 12.6vw), 5.35vw, 4.8rem); line-height: 1.06; letter-spacing: -.005em; word-spacing: .04em; text-wrap: balance; }
   .globe-shell { width: 100%; max-width: 32rem; margin-inline: auto; min-width: 0; }
-  .globe-caption { display: flex; justify-content: space-between; gap: 1rem; font-size: .625rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--ink-muted)); padding-bottom: .75rem; border-bottom: 1px solid rgb(var(--rule)); }
   .hero-globe-stage::before { inset: 0; background: radial-gradient(circle, rgb(50 137 175 / .08), transparent 68%); }
   .globe-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms ease; }
   .globe-canvas.is-ready { opacity: 1; }
   .globe-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; border-radius: 50%; }
   .globe-canvas canvas:active { cursor: grabbing; }
-  .globe-location { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem .75rem; font-size: .75rem; }
+  .globe-location { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .5rem; font-size: .875rem; }
   .globe-location-dot { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--signal)); box-shadow: 0 0 12px rgb(var(--signal) / .35); }
-  .globe-looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin-top: 1rem; padding: .25rem; border: 1px solid rgb(var(--rule)); border-radius: .75rem; background: rgb(var(--paper-raised) / .72); }
-  .globe-looks button { min-height: 44px; padding: .5rem .65rem; border-radius: .5rem; font-size: .6875rem; letter-spacing: .035em; font-weight: 700; color: rgb(var(--ink-muted)); }
-  .globe-looks button[aria-pressed='true'] { color: rgb(var(--paper)); background: rgb(var(--ink)); box-shadow: 0 1px 0 rgb(var(--rule-strong) / .4); }
-  .globe-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
-  .globe-controls button { min-height: 44px; min-width: 44px; padding: .5rem .7rem; border: 1px solid rgb(var(--rule)); border-radius: .65rem; background: rgb(var(--paper-raised) / .55); font-size: .6875rem; font-weight: 600; color: rgb(var(--ink-muted)); }
-  /* Hover must not hide which look is selected. */
-  .globe-controls button:hover, .globe-looks button:not([aria-pressed='true']):hover { color: rgb(var(--ink)); background: rgb(var(--paper-sunk)); }
-  .globe-controls button:disabled, .globe-looks button:disabled { cursor: default; opacity: .65; }
-  .globe-status { min-height: 1.25rem; margin-top: .5rem; font-size: .75rem; text-align: center; color: rgb(var(--ink-muted)); }
+  .globe-looks { display: flex; justify-content: center; gap: .25rem; margin-top: .25rem; }
+  .globe-looks button { position: relative; min-height: 44px; min-width: 44px; padding: .5rem .75rem; font-size: .875rem; font-weight: 500; color: rgb(var(--ink-muted)); }
+  .globe-looks button::after { content: ''; position: absolute; inset-inline: .75rem; bottom: .55rem; height: 2px; background: transparent; }
+  .globe-looks button[aria-pressed='true'] { color: rgb(var(--ink)); }
+  .globe-looks button[aria-pressed='true']::after { background: rgb(var(--accent)); }
+  .globe-corner { position: absolute; bottom: 0; display: flex; }
+  .globe-corner button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: .8125rem; color: rgb(var(--ink-muted)); }
+  .globe-instructions { margin-top: .25rem; text-wrap: balance; text-align: center; font-size: .875rem; line-height: 1.5; color: rgb(var(--ink-muted)); }
+  .globe-corner button:not(:disabled):hover, .globe-looks button:hover { color: rgb(var(--ink)); }
+  .globe-corner button:not(:disabled):hover { background: rgb(var(--paper-sunk)); }
+  .globe-corner button:disabled, .globe-looks button:disabled { cursor: default; opacity: .65; }
+  .globe-status { font-size: .875rem; text-align: center; color: rgb(var(--ink-muted)); }
   .globe-select { width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid rgb(var(--rule-strong)); border-radius: .5rem; background: rgb(var(--paper)); color: rgb(var(--ink)); font-size: .8125rem; }
   .globe-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
   .globe-fallback-sphere { width: 100%; aspect-ratio: 1; border-radius: 50%; background: url('/earth-fallback.webp') center / contain no-repeat; }
   .globe-loading-note { position: absolute; bottom: 0; text-align: center; font-size: .75rem; color: rgb(var(--ink-muted)); }
-  .globe-placeholder { padding-top: 29px; padding-bottom: 180px; }
+  .globe-placeholder { padding-bottom: 79px; }
+  @media (min-width: 640px) { .globe-placeholder { padding-bottom: 125px; } }
 }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .globe-shell { max-width: 30rem; }
 }
+@media (max-width: 639px) {
+  .hero-actions .btn-primary, .hero-actions .btn-secondary { gap: .35rem; padding-inline: .7rem; font-size: .875rem; }
+  /* Keyboard help: still announced for the globe, but not shown where people touch it. */
+  .globe-instructions { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 359px) {
-  .globe-looks button { padding-inline: .6rem; font-size: .625rem; }
-  .globe-controls button { padding-inline: .35rem; }
+  .globe-looks { gap: 0; }
+  .globe-looks button { padding-inline: .5rem; }
+  .globe-looks button::after { inset-inline: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .text-rise { animation: none; }
   .text-reveal { animation: none; background-size: 100% 100%; }
   .scribble-frame { animation: none; }
+}
+
+/* Project drawings: the diagrams redrawn in the site palette. The road is what a request does,
+   the dashed line is a boundary it must be allowed to cross. */
+@layer components {
+  .drawing { container-type: inline-size; }
+  .drawing svg { display: block; width: 100%; height: auto; }
+  .drawing .drawing-wide { display: none; }
+  @container (min-width: 600px) {
+    .drawing .drawing-wide { display: block; }
+    .drawing .drawing-narrow { display: none; }
+  }
+  .drawing text { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; fill: rgb(var(--ink)); font-weight: 600; }
+  .drawing .soft { fill: rgb(var(--ink-muted)); font-weight: 500; }
+  .drawing .road { fill: none; stroke: rgb(var(--accent)); stroke-width: 5; stroke-linejoin: round; }
+  .drawing .refused { fill: none; stroke: rgb(var(--ink-muted)); stroke-width: 5; stroke-linejoin: round; }
+  .drawing .stop { fill: none; stroke: rgb(var(--ink)); stroke-width: 5; stroke-linecap: round; }
+  .drawing .node { fill: rgb(var(--paper-raised)); stroke: rgb(var(--ink)); stroke-width: 4; }
+  .drawing .own { fill: rgb(var(--accent) / .12); stroke: rgb(var(--accent)); stroke-width: 2.5; stroke-dasharray: 10 6; }
+  .drawing .other { fill: rgb(var(--paper-sunk)); stroke: rgb(var(--ink-muted)); stroke-width: 2.5; stroke-dasharray: 10 6; }
+  .drawing .boundary { fill: none; stroke: rgb(var(--ink-muted)); stroke-width: 2.5; stroke-dasharray: 10 6; }
+  .drawing .file { fill: rgb(var(--paper-raised)); stroke: rgb(var(--ink)); stroke-width: 2.5; stroke-linejoin: round; }
+  .drawing .district { fill: rgb(var(--accent) / .1); stroke: rgb(var(--ink-muted)); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .drawing .farm { fill: rgb(var(--accent)); stroke: rgb(var(--paper-raised)); stroke-width: 1.25; }
+
+  /* Plays once, when the drawing scrolls into view: allowed request first, refused request second. */
+  .drawing.is-armed .road, .drawing.is-armed .refused { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .drawing.is-armed .outcome { opacity: 0; }
+  .drawing.is-playing .road, .drawing.is-playing .refused { stroke-dasharray: 1; animation: draw-road 900ms cubic-bezier(.4, 0, .2, 1) both; }
+  .drawing.is-playing .refused { animation-delay: 900ms; }
+  .drawing.is-playing .outcome { animation: show-outcome 250ms ease-out 1700ms both; }
+  @media print {
+    .drawing.is-armed .road, .drawing.is-armed .refused { stroke-dasharray: none; }
+    .drawing.is-armed .outcome { opacity: 1; }
+  }
+  @keyframes draw-road { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes show-outcome { from { opacity: 0; } to { opacity: 1; } }
 }

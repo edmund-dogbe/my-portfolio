@@ -4,8 +4,9 @@ import { FaExpand, FaTimes } from 'react-icons/fa';
 /**
  * Project image with a numbered caption. Clicking opens the full-resolution
  * image in a native <dialog>, which provides focus handling and Escape-to-close.
+ * `thumb` shows it small beside its caption, for originals that sit next to a redrawn version.
  */
-function Figure({ image, number, compact = false, eager = false }) {
+function Figure({ image, number, compact = false, thumb = false, eager = false }) {
   const dialogRef = useRef(null);
   const [failed, setFailed] = useState(false);
 
@@ -16,11 +17,11 @@ function Figure({ image, number, compact = false, eager = false }) {
   const isDiagram = image.kind === 'diagram';
 
   return (
-    <figure className="m-0">
+    <figure className={thumb ? 'm-0 flex items-center gap-4' : 'm-0'}>
       <button
         type="button"
         onClick={open}
-        className={`group relative block w-full rounded-xl border border-rule-strong overflow-hidden cursor-zoom-in ${
+        className={`group relative block rounded-xl border border-rule-strong overflow-hidden cursor-zoom-in ${thumb ? 'w-32 shrink-0 sm:w-40' : 'w-full'} ${
           isDiagram ? 'bg-white' : 'bg-paper-sunk'
         }`}
         aria-label={`Enlarge figure ${number}: ${image.caption}`}
@@ -33,21 +34,21 @@ function Figure({ image, number, compact = false, eager = false }) {
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setFailed(true)}
-          className={`block w-full h-auto ${isDiagram && !compact ? 'p-3 sm:p-5' : ''}`}
+          className={`block w-full h-auto ${isDiagram && !compact && !thumb ? 'p-3 sm:p-5' : ''}`}
         />
         <span
           aria-hidden="true"
-          className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-ink text-paper-raised px-2.5 py-1.5 font-mono text-meta
-            opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
+          className={`absolute right-3 bottom-3 ${thumb ? 'hidden' : 'inline-flex'} items-center gap-1.5 bg-ink text-paper-raised px-2.5 py-1.5 font-mono text-meta
+            opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150`}
         >
           <FaExpand size={10} /> Enlarge
         </span>
       </button>
 
       {!compact && (
-        <figcaption className="mt-3 flex gap-3 text-sm text-ink-muted">
+        <figcaption className={`${thumb ? '' : 'mt-3'} flex gap-3 text-sm text-ink-muted`}>
           <span className="font-mono text-meta text-ink shrink-0 pt-px">Fig. {number}</span>
-          <span>{image.caption}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{image.caption}</span>
         </figcaption>
       )}
 

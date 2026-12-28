@@ -21,7 +21,7 @@ export default function GlobeExperience() {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setEnabled(true); observer.disconnect(); }
-    }, { rootMargin: '200px' });
+    }, { rootMargin: '100px' });
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);

@@ -17,9 +17,10 @@ src/
 ├── App.jsx                  # providers, navbar, page switch, footer
 ├── pages/                   # one file per route
 ├── components/              # sections and shared UI
-│   ├── FeaturedProjects.jsx # homepage project cards
+│   ├── FeaturedProjects.jsx # homepage lead project and project cards
+│   ├── drawings/           # project diagrams redrawn in the site palette
 │   ├── Services.jsx         # five evidence-backed client service categories
-│   ├── ProjectThumb.jsx     # fixed-ratio image with a text fallback
+│   ├── ProjectThumb.jsx     # drawing or screenshot for a project, with a text fallback
 │   ├── ProjectLinks.jsx     # live demo / source links
 │   ├── Link.jsx             # internal link that routes without a reload
 │   └── ThemeToggle.jsx      # light/dark switch
@@ -57,7 +58,7 @@ All project content lives in `src/data/projects.js`. Each project has a `tier`:
 | `additional` | Card on `/projects` | `summary`, `approach`, `stack`, `links` |
 | `supporting` | One-line entry on `/projects` | `summary`, `stack`, `links` |
 
-Order within a tier is the order in the array. Keep three or four projects featured, each showing a different capability; the homepage grid is designed for that. With an odd number, the first card spans the full width.
+Order within a tier is the order in the array. Keep three or four projects featured, each showing a different capability; the first one leads the homepage at full width and the rest share a three-column row, so four fits best.
 
 ## Services and experience
 
@@ -72,8 +73,32 @@ Order within a tier is the order in the array. Keep three or four projects featu
 3. Write `summary` as one sentence on what it does and for whom. For featured projects also write `capability` (what it proves), `highlight` (one engineering fact), and `problem`, `approach`, `decision`.
 4. Only state facts you can point to in the repository: test counts from the test files, resource counts from the Terraform, live URLs you have opened recently. Leave optional fields out rather than guessing.
 5. Images go in `src/assets/images/portfolio/` as WebP, imported at the top of the file. Keep `src` display-sized (about 1600px wide); if a detailed map or diagram needs more, set `full` to the larger file and the enlarge dialog opens it. Set `kind: 'diagram'` for architecture diagrams (shown on white, uncropped) or `'screenshot'` (cropped to the card). Give `width`, `height`, `alt`, and `caption`. Without an image, cards show a text panel instead.
+   For featured projects, `drawing` names a component in `src/components/drawings/` (see [Project drawings](#project-drawings)) and `showcase` is the realistic image (see [Showcase images](#showcase-images)). The original stays on `/projects` as a small figure that enlarges.
 6. Add `links.live` only while the demo is reachable. Remove it when a deployment is taken down.
 7. For a static map, use `links.map` for a PDF instead of labelling it a live demo. Ghana Cocoa Belt uses `/ghana-cocoa-belt.pdf`, with a PNG preview imported from the published project (`full`) and a 1600px WebP derived from it (`src`). Refresh all three together and preserve the source attribution in the caption and README credits.
+
+## Showcase images
+
+`src/assets/images/showcase/` holds one realistic image per featured project, 1280px wide WebP. The scenes (laptop, phones, desk) are 3D renders made in Blender; everything on a screen or on paper is a real capture:
+
+| Image | What is on it |
+|---|---|
+| `file-service.webp` | The API running locally with two demo tenants; Tenant A requests Tenant B’s file in the generated docs and gets 404 |
+| `yencare.webp` | The app’s own home and queue pages at phone size, with an empty queue |
+| `event-connect.webp` | The frontend with the two default events from `list_events.py`, and its registration form |
+| `ghana-cocoa-belt.webp` | The A4 map exported by the project |
+
+Never put invented screens, numbers, or people in these images. The alt text says what the screen shows.
+
+## Project drawings
+
+Drawings in `src/components/drawings/` are inline SVG using the theme variables, so they work in both themes. The shared classes are in `src/index.css`: `road` is an allowed request (accent), `refused` and `stop` are a blocked one, `own`, `other`, and `boundary` are the dashed limits a request must be allowed to cross. Do not rely on colour alone: label every outcome.
+
+- Keep text at 13px or larger at the drawn size. Use a `drawing-narrow` and a `drawing-wide` layout when one shape cannot do both; a container query switches at 600px.
+- Give the SVG `role="img"` and an `aria-label` that states what happens, not what it looks like.
+- Draw only behaviour the project repository shows. The File Service drawing follows `test_multi_tenant_isolation_prevents_cross_access`; Event-Connect follows the `ApiWebACL` in the SAM template.
+- `useDrawOnce` plays the roads once on scroll. The drawing is complete without it, which covers static HTML and reduced motion.
+- `cocoaBeltGeometry.js` is simplified from the GeoPackage in the ghana-cocoa-belt-qgis repository. Keep the OCHA / HDX credit visible.
 
 ## Checks before deploying
 
@@ -111,7 +136,7 @@ The project uses Node.js 26. Keep `engines.node` in `package.json`, `.nvmrc`, `.
 
 ## Earth scene
 
-`GlobeExperience.jsx` defers the heavy import until the scene is within 200px of the viewport and contains a local error boundary. `HeroGlobe.jsx` owns UI state. `globe/createGlobeScene.js` owns Three.js, asset loading, controls, visibility, and cleanup. `globe/earthMaterial.js` adds the day/night shading; `globe/countries.js` holds the existing country material and picking helpers.
+`GlobeExperience.jsx` defers the heavy import until the scene is within 100px of the viewport and contains a local error boundary. `HeroGlobe.jsx` owns UI state. `globe/createGlobeScene.js` owns Three.js, asset loading, controls, visibility, and cleanup. `globe/earthMaterial.js` adds the day/night shading; `globe/countries.js` holds the existing country material and picking helpers.
 
 Keep the frame loop in the scene owner. Do not add React state updates to it or resume three-globe's internal animation loops. Every new geometry, texture, listener, and timer needs corresponding cleanup. Country-mode rotation is intentionally held while people explore it. The sun direction is artistic, not a live solar simulation.
 

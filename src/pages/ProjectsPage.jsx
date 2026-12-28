@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Figure from '../components/Figure';
+import ProjectVisual from '../components/ProjectVisual';
 import Tags from '../components/Tags';
 import ProjectLinks from '../components/ProjectLinks';
 import useDocumentMeta from '../hooks/useDocumentMeta';
@@ -54,11 +54,7 @@ function CaseStudy({ project, number }) {
         <ProjectLinks project={project} />
       </header>
 
-      {project.image && (
-        <div className="mt-8">
-          <Figure image={project.image} number={String(number).padStart(2, '0')} eager={number === 1} />
-        </div>
-      )}
+      <ProjectVisual project={project} figureNumber={String(number).padStart(2, '0')} eager={number === 1} className="mt-8" />
 
       <dl className="mt-10 divide-y divide-rule border-y border-rule">
         {rows.map(([term, text]) => (

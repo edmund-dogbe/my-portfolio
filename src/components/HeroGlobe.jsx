@@ -1,4 +1,5 @@
 import { memo, useLayoutEffect, useRef, useState } from 'react';
+import { FaChevronLeft, FaChevronRight, FaCrosshairs, FaPause, FaPlay } from 'react-icons/fa';
 import { createGlobeScene } from './globe/createGlobeScene';
 import GlobeFallback from './globe/GlobeFallback';
 
@@ -38,6 +39,7 @@ const HeroGlobe = memo(function HeroGlobe({ onRetry }) {
   // 'unavailable' (context lost, load timeout, missing day texture) can be retried; 'unsupported' cannot.
   const unavailable = status === 'unavailable' || status === 'unsupported';
   const ready = status === 'ready' || status === 'layer-error';
+  const motionLabel = motion.reduced ? 'Reduced motion' : look === 'countries' ? 'Rotation held' : motion.paused ? 'Resume rotation' : 'Pause rotation';
   function changeLook(id) {
     setLook(id);
     apiRef.current?.applyLook(id);
@@ -45,12 +47,25 @@ const HeroGlobe = memo(function HeroGlobe({ onRetry }) {
 
   return (
     <div className="globe-experience">
-      <div className="globe-caption" aria-hidden="true">
-        <span>Explore the globe</span><span>My home / Accra</span>
-      </div>
       <div className="hero-globe-stage relative mx-auto aspect-square w-full">
         {!ready && <GlobeFallback message={unavailable ? null : 'Preparing the Earth…'} />}
         <div ref={containerRef} className={`globe-canvas ${ready ? 'is-ready' : ''}`} aria-hidden={!ready} inert={!ready ? '' : undefined} />
+        {/* The Earth is round and its stage is square, so the controls sit in the empty corners. */}
+        {!unavailable && (
+          <div role="group" aria-label="Earth controls">
+            <div className="globe-corner left-0">
+              <button type="button" disabled={!ready} onClick={() => apiRef.current?.rotate(-0.2)} aria-label="Rotate Earth left" title="Rotate left"><FaChevronLeft aria-hidden="true" /></button>
+              <button type="button" disabled={!ready} onClick={() => apiRef.current?.rotate(0.2)} aria-label="Rotate Earth right" title="Rotate right"><FaChevronRight aria-hidden="true" /></button>
+            </div>
+            <div className="globe-corner right-0">
+              <button type="button" disabled={!ready || motion.reduced || look === 'countries'} aria-pressed={motion.paused || look === 'countries'}
+                onClick={() => apiRef.current?.toggleMotion()} aria-label={motionLabel} title={motionLabel}>
+                {motion.paused && !motion.reduced ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
+              </button>
+              <button type="button" disabled={!ready} onClick={() => apiRef.current?.reset()} aria-label="Reset view" title="Reset view"><FaCrosshairs aria-hidden="true" /></button>
+            </div>
+          </div>
+        )}
       </div>
       <div className="globe-location">
         <span className="globe-location-dot" aria-hidden="true" />
@@ -71,16 +86,7 @@ const HeroGlobe = memo(function HeroGlobe({ onRetry }) {
                 onClick={() => changeLook(item.id)}>{item.label}</button>
             ))}
           </div>
-          <div className="globe-controls" role="group" aria-label="Earth controls">
-            <button type="button" disabled={!ready} onClick={() => apiRef.current?.rotate(-0.2)} aria-label="Rotate Earth left">←</button>
-            <button type="button" disabled={!ready || motion.reduced || look === 'countries'} aria-pressed={motion.paused || look === 'countries'}
-              onClick={() => apiRef.current?.toggleMotion()}>
-              {motion.reduced ? 'Reduced motion' : look === 'countries' ? 'Rotation held' : motion.paused ? 'Resume rotation' : 'Pause rotation'}
-            </button>
-            <button type="button" disabled={!ready} onClick={() => apiRef.current?.reset()}>Reset view</button>
-            <button type="button" disabled={!ready} onClick={() => apiRef.current?.rotate(0.2)} aria-label="Rotate Earth right">→</button>
-          </div>
-          <p id="globe-instructions" className="mt-3 text-center text-xs leading-relaxed text-ink-muted">Drag the globe or use the arrow keys. Press Home whenever you want to return to Accra.</p>
+          <p id="globe-instructions" className="globe-instructions">Drag the globe or use the arrow keys. Press Home whenever you want to return to Accra.</p>
           {look === 'countries' && (
             <div className="mt-4">
               <label htmlFor="globe-country" className="sr-only">Explore a country</label>
