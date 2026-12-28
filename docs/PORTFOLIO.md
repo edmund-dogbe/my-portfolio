@@ -87,6 +87,28 @@ npm run test:e2e
 
 Check both themes, a reload on `/projects`, and a phone-width viewport.
 
+## Domain and hosting
+
+The site is hosted on Vercel, which deploys every push to `main`. The canonical address is `https://dogbe.dev`; `www.dogbe.dev` redirects to it (308). The domain is registered at Namecheap and uses Namecheap BasicDNS:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `216.198.79.1` |
+| CNAME | `www` | `7aa5d3d36bc9414c.vercel-dns-017.com` |
+
+Vercel's **Domains** page is the source of truth for these values. It also issues and renews the HTTPS certificate, which `.dev` domains require.
+
+### Changing the domain
+
+1. Add the domain in Vercel, create the DNS records it shows, and wait until it is valid before deploying the code change.
+2. Update the address in `src/config/constants.js` (`SITE_URL`), `index.html`, `public/robots.txt`, `public/sitemap.xml`, and the canonical URL checks in `tests/portfolio.spec.js`.
+3. Update `public/og-image.png`: the domain is drawn into the image.
+4. Redirect the old domain to the new one in Vercel.
+
+### Node.js version
+
+The project uses Node.js 26. Keep `engines.node` in `package.json`, `.nvmrc`, `.github/workflows/ci.yml`, `netlify.toml`, and the Vercel project setting on the same major version. `engines.node` overrides the Vercel setting, so an open-ended range such as `>=20` makes Vercel pick the newest release and show a warning.
+
 ## Earth scene
 
 `GlobeExperience.jsx` defers the heavy import until the scene is within 200px of the viewport and contains a local error boundary. `HeroGlobe.jsx` owns UI state. `globe/createGlobeScene.js` owns Three.js, asset loading, controls, visibility, and cleanup. `globe/earthMaterial.js` adds the day/night shading; `globe/countries.js` holds the existing country material and picking helpers.

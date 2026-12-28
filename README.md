@@ -1,5 +1,7 @@
 # Edmund Blessing — Portfolio
 
+**Live site:** [dogbe.dev](https://dogbe.dev)
+
 Production software engineering portfolio built with React, Vite, and Tailwind CSS: a homepage with an interactive Three.js globe, selected projects, evidence-backed services, skills, professional experience, and contact paths, plus a `/projects` page with every project. Dark mode is the default; the visitor’s saved light or dark preference takes priority. Both pages are prerendered to HTML at build time.
 
 See [docs/PORTFOLIO.md](docs/PORTFOLIO.md) for how the site is structured, how the theme works, and how to add or update a project.
@@ -21,7 +23,7 @@ npx playwright install chromium
 npm run test:e2e # build, then run browser and accessibility checks
 ```
 
-Requires Node.js 20.19+ (see `.nvmrc` for 22).
+Requires Node.js 26 (see `.nvmrc`).
 
 ## Tech stack
 
@@ -66,7 +68,7 @@ Requires Node.js 20.19+ (see `.nvmrc` for 22).
 
 ## Deploy
 
-**Vercel:** import the repo; build `npm run build`, output `dist` (see `vercel.json`).
+**Vercel (production):** pushing to `main` deploys to [dogbe.dev](https://dogbe.dev). Build `npm run build`, output `dist` (see `vercel.json`). See [Domain and hosting](docs/PORTFOLIO.md#domain-and-hosting) for DNS records and how to change the domain.
 
 **Netlify:** connect the repo; build and publish settings are in `netlify.toml`.
 

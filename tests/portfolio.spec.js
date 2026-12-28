@@ -119,6 +119,9 @@ test('responsive layouts, saved themes, navigation, filters, and image dialogs',
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+  // The header hides while scrolling down, so return to the top before using it.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(10);
   await page.getByRole('switch', { name: 'Dark theme' }).click();
   await page.reload();
   await expect(page.getByRole('switch', { name: 'Dark theme' })).toHaveAttribute('aria-checked', 'false');
@@ -327,7 +330,7 @@ test('production HTML works without JavaScript and has route-specific metadata',
   await page.goto('http://127.0.0.1:4173/projects/');
   await expect(page).toHaveTitle('Projects | Edmund Blessing');
   await expect(page.locator('article')).toHaveCount(10);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://devedmund.vercel.app/projects');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://dogbe.dev/projects');
   await expectStaticImagesLoad(page);
   expect(devPaths).toEqual([]);
   // Hosts serve this file for unknown URLs with a 404 status.
@@ -347,7 +350,7 @@ test('the 404 page stays out of search results until the visitor leaves it', asy
   await page.getByRole('link', { name: 'Browse projects' }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://devedmund.vercel.app/projects');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://dogbe.dev/projects');
 });
 
 test('Three.js never blocks the app, loads only near the Earth, and never on /projects', async ({ browser }) => {

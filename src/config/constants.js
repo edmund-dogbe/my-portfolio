@@ -3,7 +3,7 @@
  * Centralized configuration for Edmund Blessing's Engineering Portfolio
  */
 
-export const SITE_URL = 'https://devedmund.vercel.app/';
+export const SITE_URL = 'https://dogbe.dev/';
 
 /** LinkedIn headline, used as the positioning source across the site. */
 export const HEADLINE =

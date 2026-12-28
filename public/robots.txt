@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devedmund.vercel.app/sitemap.xml
+Sitemap: https://dogbe.dev/sitemap.xml
